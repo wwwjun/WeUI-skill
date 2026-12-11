@@ -1,0 +1,41 @@
+---
+name: ui-design-system
+description: 平台中立的 UI 规范与多风格主题包。每个风格一个自包含文件（token、规则、55 类组件取值全在内），另有共享地基与组件底线可选用。当用户要求制定/落地 UI 规范、设计系统、design tokens、组件契约，或需要宋代美学与极简风格时使用。
+---
+
+# UI 规范与多风格主题包
+
+不绑定框架。规范只写可判定的规则与数值；换风格只换数值，不新增 token 名称，不放宽结构与无障碍底线。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `styles/<风格>/style.md` | **唯一入口，自包含**：token（浅/深）、风格规则、尺寸阶梯、状态映射、55 类组件取值、验收 |
+| `styles/<风格>/preview/` | 预览：`index` 规范首页 / `components` 55 组件+侧栏 / `showcase` 作品 / `list` / `form` / `article`；`theme.css` + `theme.js`，深浅按钮切换 |
+| `references/foundations.md` | 可选：栅格、排版、层级、响应式、数据格式、文案、国际化等风格无关细则 |
+| `references/components.md` | 可选：55 类组件的结构、状态、键盘、无障碍底线 |
+| `tokens.json` / `tokens.dark.json` | 可选：中性基准值，仅供构建导出，生成页面时不必读 |
+
+现有风格：`minimal`（极简主义）、`song-aesthetic`（宋代美学）。
+
+## 使用方式
+
+1. 只读 `styles/<风格>/style.md`，其中已含生成页面所需的全部数值与规则。
+2. 需要更细的交互底线（键盘顺序、aria、错误处理）时再查 `references/components.md`；需要栅格、国际化等细项时查 `references/foundations.md`。不要预先全读。
+3. 输出的页面只引用语义 token 名，不写字面色值、零散字号与魔法 z-index。
+4. 深浅同页切换：只换 token 值，不改结构、间距、字号、动效。
+
+## 不可让位的底线
+
+- 正文对比度 ≥ 4.5:1；大字与图形 ≥ 3:1；焦点环与相邻背景 ≥ 3:1。
+- 2px 焦点环 + 2px 偏移，任何底色可见。
+- 点击区 ≥ 44，视觉高度可更小。
+- 控件三档 32 / 40 / 48，同一表单或工具条不混档。
+- 状态齐全（default / hover / active / focus-visible / disabled），且不只靠颜色区分。
+
+## 新增风格
+
+1. 复制 `styles/minimal/style.md` 为 `styles/<新风格>/style.md`，只改其中数值与规则，保持结构不变。
+2. 在预览目录放 `theme.css` + `theme.js`，用同一组 token 名映射新值，验证 320 / 768 / 1280 三档与深浅对比度。
+3. 不得新增 token 名称；不得放宽 `references/` 中的状态、点击区与键盘契约。

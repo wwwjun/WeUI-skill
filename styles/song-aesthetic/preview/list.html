@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山月 · 文章</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("shanyue-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+<style>
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-xl) 0 var(--space-lg);
+  }
+  .list-head h1 { font-size: var(--text-xl); letter-spacing: 0.04em; }
+  .count { font-size: var(--text-xs); letter-spacing: 0.2em; color: var(--color-text-muted); }
+  .posts { margin: 0; padding: 0 0 var(--space-2xl); list-style: none; }
+  .posts li { padding: var(--space-lg) 0; border-top: var(--border-thin) solid var(--color-border); }
+  .posts li:last-child { border-bottom: var(--border-thin) solid var(--color-border); }
+  .posts time {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    color: var(--color-text-muted);
+  }
+  .posts h2 { margin-bottom: var(--space-xs); font-size: var(--text-lg); }
+  .posts h2 a { text-decoration: none; }
+  .posts h2 a:hover { text-decoration: underline; text-underline-offset: 0.28em; }
+  .posts p { max-width: 34em; color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (max-width: 640px) {
+    .list-head { flex-direction: column; gap: var(--space-xs); padding-top: var(--space-lg); }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">山月</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="components.html">组件</a>
+        <a href="showcase.html" aria-current="page">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="list-head">
+      <h1>文章</h1>
+      <p class="count">共 5 篇</p>
+    </div>
+
+    <ol class="posts">
+      <li>
+        <time datetime="2026-11-24">2026 · 11 · 24</time>
+        <h2><a href="#">留白不是空的，是让人呼吸的地方</a></h2>
+        <p>当一页纸上只有三样东西，读者的注意力才有处可去。间距就是内容本身。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-18">2026 · 11 · 18</time>
+        <h2><a href="#">为什么我们删掉了所有阴影</a></h2>
+        <p>投影制造深度，也制造噪音。层级可以用一条细线和一段留白完成。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-09">2026 · 11 · 09</time>
+        <h2><a href="#">一种颜色能承担多少</a></h2>
+        <p>青瓷绿只做一件事：告诉你可以按下这里。其余颜色都被请出了页面。</p>
+      </li>
+      <li>
+        <time datetime="2026-10-30">2026 · 10 · 30</time>
+        <h2><a href="#">慢一点的界面</a></h2>
+        <p>三百八十毫秒的过渡并不算慢。它让变化看起来像是自然发生。</p>
+      </li>
+      <li>
+        <time datetime="2026-10-21">2026 · 10 · 21</time>
+        <h2><a href="#">宋体做标题，黑体做正文</a></h2>
+        <p>小字号下宋体的笔画太细，正文让位给黑体，阅读才能持续。</p>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">山月 · 宋代美学风格包 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+</body>
+</html>

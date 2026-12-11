@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山月 · 登录</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("shanyue-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+<style>
+  .auth { max-width: 420px; padding: var(--space-2xl) 0; }
+  .auth h1 { font-size: var(--text-xl); margin-bottom: var(--space-xs); letter-spacing: 0.04em; }
+  .auth .lead { margin-bottom: var(--space-xl); color: var(--color-text-muted); font-size: var(--text-sm); }
+  form { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .row a { text-decoration: none; border-bottom: var(--border-thin) solid var(--color-border-strong); padding-bottom: var(--space-2xs); }
+  .row a:hover { color: var(--color-text); border-color: var(--color-text); }
+  .auth .btn { width: 100%; }
+  .foot { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .foot a { color: var(--color-action); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">山月</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="components.html">组件</a>
+        <a href="showcase.html" aria-current="page">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth">
+      <h1>登录</h1>
+      <p class="lead">继续你的阅读清单。</p>
+      <form action="#" method="post" novalidate>
+        <div class="field">
+          <label class="label" for="email">邮箱</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <span class="hint">我们会向该地址发送登录链接。</span>
+        </div>
+        <div class="field">
+          <label class="label" for="password">密码</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="至少 8 位" required>
+        </div>
+        <button class="btn btn-primary" type="submit">继续</button>
+        <div class="row">
+          <span>首次使用？<a href="#">创建账号</a></span>
+          <a href="#">忘记密码</a>
+        </div>
+      </form>
+      <p class="foot">登录即表示同意<a href="#">服务条款</a>与<a href="#">隐私政策</a>。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">山月 · 宋代美学风格包 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+</body>
+</html>

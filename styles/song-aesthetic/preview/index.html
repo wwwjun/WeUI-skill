@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山月 · 设计规范</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("shanyue-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+<style>
+  .hero { padding: var(--space-2xl) 0 var(--space-xl); }
+  .eyebrow {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-xs);
+    letter-spacing: 0.3em;
+    color: var(--color-text-muted);
+  }
+  .hero h1 { max-width: 16em; margin-bottom: var(--space-md); letter-spacing: 0.02em; }
+  .hero .lead {
+    max-width: 26em;
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+  .quote { max-width: 30em; margin-bottom: var(--space-xl); }
+  .quote blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+  .quote cite {
+    display: block;
+    margin-top: var(--space-xs);
+    font-style: normal;
+    font-size: var(--text-xs);
+    letter-spacing: 0.24em;
+    color: var(--color-text-muted);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    padding-bottom: var(--space-xl);
+  }
+  .principles article { border-top: var(--border-thin) solid var(--color-border-strong); padding-top: var(--space-md); }
+  .principles h2 { margin-bottom: var(--space-xs); font-family: var(--font-heading); font-size: var(--text-lg); }
+  .principles p { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  .entries { padding-bottom: var(--space-2xl); }
+
+  @media (max-width: 768px) {
+    .hero { padding-top: var(--space-xl); }
+    .principles { grid-template-columns: 1fr; gap: var(--space-md); }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">山月</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="components.html">组件</a>
+        <a href="showcase.html">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="eyebrow">宋代美学 · 设计规范 v1</p>
+      <h1>留白为骨，釉色为点</h1>
+      <p class="lead">一套取意宋代的界面语言：米白为纸，墨色为文，青瓷绿只在主操作与选中处出现。宋体立题，黑体行文，分隔只用一像素的线。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="components.html">浏览组件</a>
+        <a class="btn" href="showcase.html">查看作品</a>
+      </div>
+      <div class="quote" style="margin-top: var(--space-xl);">
+        <blockquote>雨过天青云破处，这般颜色做将来。<cite>—— 青瓷</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="container principles" aria-label="设计原则">
+      <article>
+        <h2>留白即层级</h2>
+        <p>用间距区分区块，不用投影堆叠。页面越安静，阅读越专注。</p>
+      </article>
+      <article>
+        <h2>一线之分</h2>
+        <p>所有分隔只用一像素的线。线条是提示，不是装饰。</p>
+      </article>
+      <article>
+        <h2>釉色一点</h2>
+        <p>青瓷绿只出现在主操作与选中态；朱色只留给危险。其余交给墨色与米白。</p>
+      </article>
+    </section>
+
+    <section class="container" id="color">
+      <div class="section-head">
+        <h2>色彩</h2>
+        <span class="note">浅色与深色共用同一组名称</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background: var(--color-bg);"></div><div class="name"><b>bg</b>米白</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-surface);"></div><div class="name"><b>surface</b>纸白</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-surface-muted);"></div><div class="name"><b>surface-muted</b>灰米</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-text);"></div><div class="name"><b>text</b>墨</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-text-muted);"></div><div class="name"><b>text-muted</b>淡墨</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-action);"></div><div class="name"><b>action</b>青瓷</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-border);"></div><div class="name"><b>border</b>线</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-danger);"></div><div class="name"><b>danger</b>朱</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-warning);"></div><div class="name"><b>warning</b>赭</div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-success);"></div><div class="name"><b>success</b>苔</div></div>
+      </div>
+      <p class="muted" style="margin-top: var(--space-md);">深色值随右上角按钮切换，色板同步响应；名称与语义不变。</p>
+    </section>
+
+    <section class="container" id="type">
+      <div class="section-head">
+        <h2>字体与字号</h2>
+        <span class="note">宋体立题，黑体行文，六档不再扩展</span>
+      </div>
+      <div class="type-row"><span class="k">28 / 2xl</span><span style="font-family: var(--font-heading); font-size: var(--text-2xl); line-height: 1.35;">山月</span></div>
+      <div class="type-row"><span class="k">22 / xl</span><span style="font-family: var(--font-heading); font-size: var(--text-xl);">让文字回到安静的地方</span></div>
+      <div class="type-row"><span class="k">18 / lg</span><span style="font-family: var(--font-heading); font-size: var(--text-lg);">留白即层级</span></div>
+      <div class="type-row"><span class="k">16 / md</span><span style="font-size: var(--text-md);">正文十六像素，行高一点七五。</span></div>
+      <div class="type-row"><span class="k">14 / sm</span><span style="font-size: var(--text-sm); color: var(--color-text-muted);">次要正文与控件文字。</span></div>
+      <div class="type-row"><span class="k">12 / xs</span><span style="font-size: var(--text-xs); letter-spacing: 0.16em; color: var(--color-text-muted);">标签与说明文字</span></div>
+    </section>
+
+    <section class="container" id="space">
+      <div class="section-head">
+        <h2>间距</h2>
+        <span class="note">4 至 72，留白承担层级</span>
+      </div>
+      <div class="space-row"><span class="k">4</span><span class="space-bar" style="width: 4px;"></span></div>
+      <div class="space-row"><span class="k">8</span><span class="space-bar" style="width: 8px;"></span></div>
+      <div class="space-row"><span class="k">12</span><span class="space-bar" style="width: 12px;"></span></div>
+      <div class="space-row"><span class="k">20</span><span class="space-bar" style="width: 20px;"></span></div>
+      <div class="space-row"><span class="k">32</span><span class="space-bar" style="width: 32px;"></span></div>
+      <div class="space-row"><span class="k">48</span><span class="space-bar" style="width: 48px;"></span></div>
+      <div class="space-row"><span class="k">72</span><span class="space-bar" style="width: 72px;"></span></div>
+    </section>
+
+    <section class="container" id="size">
+      <div class="section-head">
+        <h2>控件尺寸</h2>
+        <span class="note">按钮、输入、下拉共用 32 / 40 / 48</span>
+      </div>
+      <div class="spec-body">
+        <input class="input input-contained input-sm demo-w" placeholder="小 · 32" aria-label="小尺寸输入">
+        <input class="input input-contained demo-w" placeholder="默认 · 40" aria-label="默认尺寸输入">
+        <input class="input input-contained input-lg demo-w" placeholder="大 · 48" aria-label="大尺寸输入">
+      </div>
+      <div class="spec-body" style="margin-top: var(--space-md);">
+        <button class="btn btn-sm">小</button>
+        <button class="btn">默认</button>
+        <button class="btn btn-lg">大</button>
+      </div>
+      <p class="muted" style="margin-top: var(--space-md);">同一表单内控件高度必须一致；默认 40，紧凑工具条用 32。</p>
+    </section>
+
+    <section class="container" id="shape">
+      <div class="section-head">
+        <h2>形状与动效</h2>
+        <span class="note">线是唯一的边界，时间是缓的</span>
+      </div>
+      <dl class="rule-list">
+        <div class="rule"><dt>圆角</dt><dd>仅浮层与卡片保留 2px 微圆，其余为直角。</dd></div>
+        <div class="rule"><dt>描边</dt><dd>一律 1px；焦点环 2px，青瓷色。</dd></div>
+        <div class="rule"><dt>投影</dt><dd>浮层允许极浅投影，页面元素不用，层级靠留白。</dd></div>
+        <div class="rule"><dt>动效</dt><dd>fast 220ms / base 380ms / slow 560ms，只做颜色与透明度，不做位移与弹跳。</dd></div>
+        <div class="rule"><dt>图标</dt><dd>线性 1px，20px 为主，不用填充图标。</dd></div>
+        <div class="rule"><dt>降级</dt><dd>尊重 prefers-reduced-motion，关闭循环与平滑滚动。</dd></div>
+      </dl>
+    </section>
+
+    <section class="container entries" id="entries">
+      <div class="section-head">
+        <h2>继续</h2>
+        <span class="note">规范与示例分开看</span>
+      </div>
+      <div class="entry-grid">
+        <a class="entry" href="components.html">
+          <span class="n">55 components</span>
+          <h3>组件库</h3>
+          <p>按钮、表单、反馈、导航与数据展示的完整契约，左侧菜单可逐项查看。</p>
+          <span class="go">进入组件 →</span>
+        </a>
+        <a class="entry" href="showcase.html">
+          <span class="n">04 works</span>
+          <h3>作品展示</h3>
+          <p>文章列表、登录、表格与浮层示例，展示规范在真实页面中的样子。</p>
+          <span class="go">查看作品 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">山月 · 宋代美学风格包 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+</body>
+</html>

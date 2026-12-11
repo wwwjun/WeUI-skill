@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山月 · 作品</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("shanyue-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">山月</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="components.html">组件</a>
+        <a href="showcase.html" aria-current="page">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-head">
+      <p class="kicker">作品 · 示例页面</p>
+      <h1>作品展示</h1>
+      <p class="lead">把规范放进真实页面：文章、阅读、登录与组件示例。它们共用同一份 token，只靠留白与线条区分场景。</p>
+    </header>
+
+    <div class="works">
+      <a class="work" href="list.html">
+        <div class="thumb" aria-hidden="true">
+          <div class="bar strong w40"></div>
+          <div class="bar w80"></div>
+          <div class="bar w60"></div>
+          <div class="bar w80"></div>
+          <div class="bar w40"></div>
+        </div>
+        <div class="meta">
+          <h2>文章列表</h2>
+          <p>时间、标题、摘要三层信息，用留白与细线分隔，不用卡片堆叠。</p>
+          <span class="go">查看示例 →</span>
+        </div>
+      </a>
+
+      <a class="work" href="form.html">
+        <div class="thumb" aria-hidden="true" style="justify-content: center;">
+          <div class="box"></div>
+          <div class="box"></div>
+          <div class="fill"></div>
+        </div>
+        <div class="meta">
+          <h2>登录</h2>
+          <p>标签在上、字段等宽、主操作整行；焦点环与错误提示各自独立。</p>
+          <span class="go">查看示例 →</span>
+        </div>
+      </a>
+
+      <a class="work" href="components.html#table">
+        <div class="thumb" aria-hidden="true">
+          <div class="bar strong w40"></div>
+          <div class="table">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="meta">
+          <h2>表格与展示</h2>
+          <p>表头弱化、数字等宽、行距统一；窄屏横向滚动而不压缩内容。</p>
+          <span class="go">查看示例 →</span>
+        </div>
+      </a>
+
+      <a class="work" href="components.html#modal">
+        <div class="thumb" aria-hidden="true">
+          <div class="bar strong w60"></div>
+          <div class="box"></div>
+          <div class="bar w80"></div>
+          <div class="bar w40"></div>
+        </div>
+        <div class="meta">
+          <h2>反馈与浮层</h2>
+          <p>提示、抽屉与弹窗共用遮罩与一像素描边，层级靠位置而非投影。</p>
+          <span class="go">查看示例 →</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="kicker" style="padding-bottom: var(--space-2xl);">深色与浅色不是两套页面：点击右上角切换，所有示例同步响应；缩略图只作结构示意。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">山月 · 宋代美学风格包 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS · 设计规范</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("axis-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Axis</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="components.html">组件</a>
+        <a href="showcase.html">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="kicker">Axis Design System · v1</p>
+      <h1>结构即装饰</h1>
+      <p class="lead">一套平台中立的界面规范：用网格、对齐与字重建立秩序，颜色只承担状态，其余全部删掉。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="components.html">浏览组件</a>
+        <a class="link-arrow" href="showcase.html">查看作品 →</a>
+      </div>
+    </section>
+
+    <section class="container principles" aria-label="设计原则">
+      <article>
+        <span class="num mono">01</span>
+        <h2>对齐优先</h2>
+        <p>所有元素落在同一套纵线上。视觉平衡让位于网格，跨页保持一致。</p>
+      </article>
+      <article>
+        <span class="num mono">02</span>
+        <h2>只用黑与白</h2>
+        <p>灰色只承担层级，不承担情绪。颜色只保留一个危险状态色。</p>
+      </article>
+      <article>
+        <span class="num mono">03</span>
+        <h2>零效果</h2>
+        <p>没有阴影，没有圆角，没有渐变。分隔只有一像素的线。</p>
+      </article>
+    </section>
+
+    <section class="section container" id="color">
+      <div class="section-head">
+        <h2>色彩</h2>
+        <span class="note">浅色与深色共用同一组名称</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background: var(--color-bg);"></div><div class="name"><b>bg</b><span class="mono">#FFFFFF</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-surface);"></div><div class="name"><b>surface</b><span class="mono">#FFFFFF</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-surface-muted);"></div><div class="name"><b>surface-muted</b><span class="mono">#F5F5F5</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-text);"></div><div class="name"><b>text</b><span class="mono">#0A0A0A</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-text-muted);"></div><div class="name"><b>text-muted</b><span class="mono">#666666</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-border);"></div><div class="name"><b>border</b><span class="mono">#E6E6E6</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-action);"></div><div class="name"><b>action</b><span class="mono">#0A0A0A</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-danger);"></div><div class="name"><b>danger</b><span class="mono">#C81E1E</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-warning);"></div><div class="name"><b>warning</b><span class="mono">#A16207</span></div></div>
+        <div class="swatch"><div class="chip" style="background: var(--color-success);"></div><div class="name"><b>success</b><span class="mono">#15803D</span></div></div>
+      </div>
+      <p class="hint" style="margin-top: var(--space-md);">深色值随按钮切换，色板同步响应；名称与语义不变。</p>
+    </section>
+
+    <section class="section container" id="type">
+      <div class="section-head">
+        <h2>字号</h2>
+        <span class="note">六档，不再扩展</span>
+      </div>
+      <div class="type-row"><span class="k mono">48 / 2xl</span><span style="font-size: var(--text-2xl); line-height: var(--leading-tight);">AXIS</span></div>
+      <div class="type-row"><span class="k mono">32 / xl</span><span style="font-size: var(--text-xl);">页面标题</span></div>
+      <div class="type-row"><span class="k mono">24 / lg</span><span style="font-size: var(--text-lg);">区块标题</span></div>
+      <div class="type-row"><span class="k mono">16 / md</span><span style="font-size: var(--text-md);">正文十六像素，行高一点五五。</span></div>
+      <div class="type-row"><span class="k mono">14 / sm</span><span style="font-size: var(--text-sm);">辅助正文与控件文字。</span></div>
+      <div class="type-row"><span class="k mono">12 / xs</span><span style="font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase;">标签与说明文字</span></div>
+    </section>
+
+    <section class="section container" id="space">
+      <div class="section-head">
+        <h2>间距</h2>
+        <span class="note">8 的倍数，4 只做微调</span>
+      </div>
+      <div class="space-row"><span class="k mono">4</span><span class="space-bar" style="width: 4px;"></span></div>
+      <div class="space-row"><span class="k mono">8</span><span class="space-bar" style="width: 8px;"></span></div>
+      <div class="space-row"><span class="k mono">12</span><span class="space-bar" style="width: 12px;"></span></div>
+      <div class="space-row"><span class="k mono">20</span><span class="space-bar" style="width: 20px;"></span></div>
+      <div class="space-row"><span class="k mono">32</span><span class="space-bar" style="width: 32px;"></span></div>
+      <div class="space-row"><span class="k mono">56</span><span class="space-bar" style="width: 56px;"></span></div>
+      <div class="space-row"><span class="k mono">88</span><span class="space-bar" style="width: 88px;"></span></div>
+    </section>
+
+    <section class="section container" id="size">
+      <div class="section-head">
+        <h2>控件尺寸</h2>
+        <span class="note">按钮、输入、下拉共用 32 / 40 / 48</span>
+      </div>
+      <div class="demo">
+        <input class="input" style="width: 160px;" placeholder="小 · 32" aria-label="小尺寸输入">
+        <input class="input" style="width: 180px;" placeholder="默认 · 40" aria-label="默认尺寸输入">
+        <input class="input" style="width: 200px;" placeholder="大 · 48" aria-label="大尺寸输入">
+      </div>
+      <div class="demo" style="margin-top: var(--space-md);">
+        <button class="btn btn-sm">小</button>
+        <button class="btn">默认</button>
+        <button class="btn btn-lg">大</button>
+      </div>
+      <p class="hint" style="margin-top: var(--space-md);">同一表单内控件高度必须一致；默认 40，紧凑工具条用 32。</p>
+    </section>
+
+    <section class="section container" id="shape">
+      <div class="section-head">
+        <h2>形状与描边</h2>
+        <span class="note">效果为零，线索只靠线</span>
+      </div>
+      <dl class="rule-list">
+        <div class="rule"><dt>圆角</dt><dd>全部 0；只有头像、圆点、单选保留几何所需形状。</dd></div>
+        <div class="rule"><dt>描边</dt><dd>1px；状态线最多 2px，焦点环固定 2px。</dd></div>
+        <div class="rule"><dt>阴影</dt><dd>不使用。层级用线与留白表达。</dd></div>
+        <div class="rule"><dt>图标</dt><dd>线性 1px，20px 为主，不用填充图标。</dd></div>
+        <div class="rule"><dt>标签</dt><dd>12px 大写，字距 0.08em，用于分组与表头。</dd></div>
+      </dl>
+    </section>
+
+    <section class="section container" id="motion">
+      <div class="section-head">
+        <h2>动效</h2>
+        <span class="note">只做颜色与透明度</span>
+      </div>
+      <dl class="rule-list">
+        <div class="rule"><dt>fast</dt><dd class="mono">120ms · 悬停、按下、焦点</dd></div>
+        <div class="rule"><dt>base</dt><dd class="mono">160ms · 展开、切换、浮层</dd></div>
+        <div class="rule"><dt>slow</dt><dd class="mono">220ms · 页面级过渡</dd></div>
+        <div class="rule"><dt>禁止</dt><dd>位移、缩放、旋转、弹跳；加载只用透明度循环。</dd></div>
+        <div class="rule"><dt>降级</dt><dd>尊重 <span class="mono">prefers-reduced-motion</span>，关闭所有循环与平滑滚动。</dd></div>
+      </dl>
+    </section>
+
+    <section class="section container" id="entries">
+      <div class="section-head">
+        <h2>继续</h2>
+        <span class="note">规范与示例分开看</span>
+      </div>
+      <div class="entry-grid">
+        <a class="entry" href="components.html">
+          <span class="n mono">55 components</span>
+          <h3>组件库</h3>
+          <p>按钮、表单、反馈、导航与数据展示的完整契约，左侧菜单可逐项查看。</p>
+          <span class="go">进入组件 →</span>
+        </a>
+        <a class="entry" href="showcase.html">
+          <span class="n mono">04 works</span>
+          <h3>作品展示</h3>
+          <p>文章列表、登录、项目表格与深色模式，展示规范在真实页面中的样子。</p>
+          <span class="go">查看作品 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Axis Design · 极简主义风格包 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+</body>
+</html>

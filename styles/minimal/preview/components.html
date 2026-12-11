@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS · 组件</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("axis-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Axis</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="components.html" aria-current="page">组件</a>
+        <a href="showcase.html">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色">
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg>
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2"></path></svg>
+        </button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs">
+    <aside class="docs-side" aria-label="组件目录">
+      <details class="side-group" open>
+        <summary class="side-title">基础操作</summary>
+        <a class="side-link" href="#button">Button</a>
+        <a class="side-link" href="#link">Link</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">表单输入</summary>
+        <a class="side-link" href="#input">Input</a>
+        <a class="side-link" href="#textarea">Textarea</a>
+        <a class="side-link" href="#select">Select</a>
+        <a class="side-link" href="#checkbox">Checkbox / Radio</a>
+        <a class="side-link" href="#switch">Switch</a>
+        <a class="side-link" href="#search">Search</a>
+        <a class="side-link" href="#upload">Upload</a>
+        <a class="side-link" href="#form">Form</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">数据展示</summary>
+        <a class="side-link" href="#tag">Tag</a>
+        <a class="side-link" href="#avatar">Avatar</a>
+        <a class="side-link" href="#card">Card</a>
+        <a class="side-link" href="#divider">Divider</a>
+        <a class="side-link" href="#table">Table</a>
+        <a class="side-link" href="#list">List</a>
+        <a class="side-link" href="#descriptions">Descriptions</a>
+        <a class="side-link" href="#typography">Typography</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">反馈</summary>
+        <a class="side-link" href="#alert">Alert</a>
+        <a class="side-link" href="#toast">Toast</a>
+        <a class="side-link" href="#modal">Modal</a>
+        <a class="side-link" href="#drawer">Drawer</a>
+        <a class="side-link" href="#tooltip">Tooltip</a>
+        <a class="side-link" href="#progress">Progress</a>
+        <a class="side-link" href="#empty">Empty</a>
+        <a class="side-link" href="#skeleton">Skeleton</a>
+        <a class="side-link" href="#result">Result</a>
+        <a class="side-link" href="#notification">Notification</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">导航</summary>
+        <a class="side-link" href="#tabs">Tabs</a>
+        <a class="side-link" href="#breadcrumb">Breadcrumb</a>
+        <a class="side-link" href="#pagination">Pagination</a>
+        <a class="side-link" href="#steps">Steps</a>
+        <a class="side-link" href="#accordion">Accordion</a>
+        <a class="side-link" href="#menu">Menu</a>
+        <a class="side-link" href="#dropdown">Dropdown</a>
+        <a class="side-link" href="#anchor">Anchor</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">选择器</summary>
+        <a class="side-link" href="#segmented">Segmented</a>
+        <a class="side-link" href="#inputnumber">InputNumber</a>
+        <a class="side-link" href="#slider">Slider</a>
+        <a class="side-link" href="#datepicker">DatePicker</a>
+        <a class="side-link" href="#popover">Popover</a>
+        <a class="side-link" href="#popconfirm">Popconfirm</a>
+        <a class="side-link" href="#cascader">Cascader</a>
+        <a class="side-link" href="#autocomplete">AutoComplete</a>
+        <a class="side-link" href="#transfer">Transfer</a>
+        <a class="side-link" href="#tree">Tree</a>
+        <a class="side-link" href="#rate">Rate</a>
+        <a class="side-link" href="#calendar">Calendar</a>
+      </details>
+      <details class="side-group" open>
+        <summary class="side-title">数据与媒体</summary>
+        <a class="side-link" href="#timeline">Timeline</a>
+        <a class="side-link" href="#statistic">Statistic</a>
+        <a class="side-link" href="#carousel">Carousel</a>
+        <a class="side-link" href="#image">Image</a>
+        <a class="side-link" href="#badge">Badge / Spinner / Kbd</a>
+        <a class="side-link" href="#badge-count">Badge 计数</a>
+        <a class="side-link" href="#layout">Layout / Grid / Space</a>
+      </details>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-head">
+        <p class="kicker">55 components · v1</p>
+        <h1>组件</h1>
+        <p>左侧逐项查看。所有形态来自 token：方角、1px 线、黑白灰与一个状态色；五态齐全，点击区不小于 44。</p>
+      </div>
+
+      <!-- 基础操作 -->
+      <section class="comp" id="button">
+        <h2>Button 按钮</h2>
+        <p class="desc">主 / 次 / 文字 / 危险四变体；加载时保持原宽度。</p>
+        <div class="demo">
+          <button class="btn btn-primary">主操作</button>
+          <button class="btn">次操作</button>
+          <button class="btn btn-ghost">文字按钮</button>
+          <button class="btn btn-danger">删除</button>
+          <button class="btn btn-dashed">虚线按钮</button>
+          <button class="btn" disabled>禁用</button>
+          <button class="btn btn-icon" aria-label="设置">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.5"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"></path></svg>
+          </button>
+          <button class="btn btn-primary is-loading"><span class="spinner" aria-hidden="true"></span><span class="label">提交</span></button>
+        </div>
+        <div class="demo" style="display: block;">
+          <button class="btn btn-primary btn-block" style="max-width: 280px;">整行主操作</button>
+        </div>
+      </section>
+
+      <section class="comp" id="link">
+        <h2>Link 链接</h2>
+        <p class="desc">正文内下划线；独立链接可带箭头；不整段染色。</p>
+        <div class="demo">
+          <span>更新日志见<a class="link" href="#">版本说明</a>。</span>
+          <a class="link-arrow" href="#">了解更多 →</a>
+        </div>
+      </section>
+
+      <!-- 表单输入 -->
+      <section class="comp" id="input">
+        <h2>Input 输入框</h2>
+        <p class="desc">标签在上；聚焦变 border-strong 并加 2px 焦点环；错误带文案。</p>
+        <div class="demo-grid">
+          <div class="field">
+            <label class="label" for="c-name">名称</label>
+            <input class="input" id="c-name" type="text" placeholder="请输入名称">
+            <span class="hint">占位符只作示例，不替代标签。</span>
+          </div>
+          <div class="field">
+            <label class="label" for="c-mail">邮箱</label>
+            <input class="input is-invalid" id="c-mail" type="email" value="name@" aria-describedby="c-mail-err">
+            <span class="error-text" id="c-mail-err">邮箱格式不正确</span>
+          </div>
+          <div class="field">
+            <label class="label" for="c-input-icon">带图标与计数</label>
+            <div class="input-wrap has-prefix has-suffix">
+              <input class="input" id="c-input-icon" type="text" value="布局重构">
+              <span class="prefix" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5"></circle><path d="M12.4 12.4 17 17"></path></svg>
+              </span>
+              <span class="suffix mono" aria-hidden="true">4 / 20</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="textarea">
+        <h2>Textarea 多行输入</h2>
+        <p class="desc">最小三行，仅纵向拉伸；超限转错误并给文案。</p>
+        <div class="field demo-block">
+          <label class="label" for="c-note">备注</label>
+          <textarea class="textarea" id="c-note" placeholder="最多 200 字"></textarea>
+          <span class="hint">0 / 200</span>
+        </div>
+      </section>
+
+      <section class="comp" id="select">
+        <h2>Select 选择器</h2>
+        <p class="desc">自绘 listbox；支持上下键、Enter、Esc；不使用系统原生 select。</p>
+        <div class="listbox demo-w" data-listbox>
+          <button class="listbox-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span>全部</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m4 6.5 4 4 4-4"></path></svg>
+          </button>
+          <div class="listbox-menu" role="listbox" hidden>
+            <button class="listbox-option" type="button" role="option" aria-selected="true">全部</button>
+            <button class="listbox-option" type="button" role="option" aria-selected="false">进行中</button>
+            <button class="listbox-option" type="button" role="option" aria-selected="false">已完成</button>
+          </div>
+        </div>
+        <div class="field" style="max-width: 280px;">
+          <span class="label" id="c-select-multi">多选</span>
+          <div class="select-tags" role="group" aria-labelledby="c-select-multi">
+            <span class="tag tag-muted">布局<button class="tag-close" aria-label="移除布局">×</button></span>
+            <span class="tag tag-muted">交互<button class="tag-close" aria-label="移除交互">×</button></span>
+            <span class="hint">+ 添加</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4"></path></svg>
+          </div>
+          <span class="hint">多选以标签回显，可逐个移除。</span>
+        </div>
+      </section>
+
+      <section class="comp" id="checkbox">
+        <h2>Checkbox / Radio 复选与单选</h2>
+        <p class="desc">16px 控件；整行可点；点击区不小于 44。</p>
+        <div class="demo">
+          <label class="check"><input type="checkbox" checked><span>接收通知</span></label>
+          <label class="check"><input type="checkbox" id="c-chk-part"><span>部分选中（子项）</span></label>
+          <label class="check"><input type="checkbox" disabled><span>禁用选项</span></label>
+          <label class="check"><input type="radio" name="c-radio" checked><span>按时间</span></label>
+          <label class="check"><input type="radio" name="c-radio"><span>按热度</span></label>
+        </div>
+        <div class="check-group" role="group" aria-label="横向单选">
+          <label class="check"><input type="radio" name="c-radio-h" checked><span>日</span></label>
+          <label class="check"><input type="radio" name="c-radio-h"><span>周</span></label>
+          <label class="check"><input type="radio" name="c-radio-h"><span>月</span></label>
+        </div>
+      </section>
+
+      <section class="comp" id="switch">
+        <h2>Switch 开关</h2>
+        <p class="desc">40×24 直角轨道与方角滑钮；必须有可见标签，位置作为第二信号。</p>
+        <div class="demo">
+          <label class="switch"><input type="checkbox" checked><span>公开可见</span></label>
+          <label class="switch"><input type="checkbox"><span>允许评论</span></label>
+          <label class="switch"><input type="checkbox" disabled><span>停用状态</span></label>
+          <label class="switch"><input type="checkbox" checked data-on="公开" data-off="私密"><span>可见性</span></label>
+          <label class="switch"><input type="checkbox" data-on="开启" data-off="关闭"><span>自动同步</span></label>
+          <label class="switch"><input type="checkbox" checked data-on="已发布" data-off="草稿"><span>发布状态</span></label>
+        </div>
+      </section>
+
+      <section class="comp" id="search">
+        <h2>Search 搜索</h2>
+        <p class="desc">输入防抖；空结果在行内提示，不弹 Toast。</p>
+        <div class="search" style="width: 260px;">
+          <input class="input" type="search" placeholder="搜索项目" aria-label="搜索项目">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5"></circle><path d="M12.4 12.4 17 17"></path></svg></span>
+          <button class="clear" type="button" aria-label="清空搜索"><svg viewBox="0 0 10 10"><path d="m1.5 1.5 7 7M8.5 1.5l-7 7"></path></svg></button>
+        </div>
+      </section>
+
+      <section class="comp" id="upload">
+        <h2>Upload 上传</h2>
+        <p class="desc">拖拽区 + 文件项进度；单文件失败不影响其他；失败给原因与重试。</p>
+        <label class="upload demo-block">
+          <input type="file" hidden multiple>
+          拖拽文件到此处，或 <span class="link">选择文件</span>
+        </label>
+        <div class="upload-files" aria-label="已上传文件">
+          <div class="upload-file"><span>设计说明.pdf</span><span class="st-success">已上传</span></div>
+          <div class="upload-file"><span>组件清单.docx</span><span class="st-danger">格式不支持</span><button class="retry" type="button">重试</button></div>
+        </div>
+      </section>
+
+      <section class="comp" id="form">
+        <h2>Form 表单</h2>
+        <p class="desc">失焦校验格式，提交校验全部；错误滚动到首个字段。</p>
+        <form class="demo-grid" action="#" method="post" novalidate>
+          <div class="field">
+            <label class="label" for="f-project"><span class="req" aria-hidden="true">＊</span>项目名</label>
+            <input class="input" id="f-project" type="text" placeholder="例如 布局重构" required>
+            <span class="hint">必填项用 danger 星号标注，符号加位置即第二信号。</span>
+          </div>
+          <div class="field">
+            <label class="label" for="f-owner">负责人</label>
+            <input class="input" id="f-owner" type="text" placeholder="姓名">
+          </div>
+          <div class="field">
+            <span class="label">可见范围</span>
+            <label class="check"><input type="radio" name="f-scope" checked><span>团队可见</span></label>
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <button class="btn btn-primary" type="submit">创建项目</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 数据展示 -->
+      <section class="comp" id="tag">
+        <h2>Tag 标签</h2>
+        <p class="desc">描边 / 弱化 / 实心三变体，同屏最多两种；可关闭需 aria-label。</p>
+        <div class="demo">
+          <span class="tag">进行中</span>
+          <span class="tag tag-muted">待办</span>
+          <span class="tag tag-solid">已完成</span>
+          <button class="tag tag-checked" type="button" aria-pressed="true">已选</button>
+          <button class="tag checkable" type="button" aria-pressed="false">可选</button>
+          <button class="tag checkable tag-checked" type="button" aria-pressed="true">全部 <b class="tag-num">24</b></button>
+          <button class="tag checkable" type="button" aria-pressed="false">进行中 <b class="tag-num">8</b></button>
+          <button class="tag checkable" type="button" aria-pressed="false">已完成 <b class="tag-num">16</b></button>
+          <button class="tag checkable" type="button" disabled>已锁定</button>
+          <button class="tag checkable tag-checked" type="button" disabled aria-pressed="true">已归档 <b class="tag-num">3</b></button>
+          <span class="hint" style="width: 100%;">悬停加深描边、选中态加深填充；禁用半透明、不可点、不响应悬停。</span>
+          <span class="tag">标签<button class="tag-close" type="button" aria-label="移除">×</button></span>
+        </div>
+      </section>
+
+      <section class="comp" id="avatar">
+        <h2>Avatar 头像</h2>
+        <p class="desc">24 / 32 / 40 三档；无图用首字；组内重叠 -8，最多 4 个。</p>
+        <div class="demo">
+          <span class="avatar avatar-sm">林</span>
+          <span class="avatar">周</span>
+          <span class="avatar-wrap">
+            <span class="avatar avatar-lg">许</span>
+            <span class="dot" role="img" aria-label="在线"></span>
+          </span>
+          <span class="avatar-group" role="group" aria-label="协作者 3 人">
+            <span class="avatar">陈</span>
+            <span class="avatar">何</span>
+            <span class="avatar">沈</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="comp" id="card">
+        <h2>Card 卡片</h2>
+        <p class="desc">标题 + 正文 + 操作区；仅可点击时给 hover 与焦点样式。</p>
+        <div class="demo-grid">
+          <article class="card">
+            <h3>对齐优先</h3>
+            <p>所有元素落在同一套纵线上，视觉平衡让位于网格。</p>
+            <div class="card-foot">
+              <button class="btn btn-sm">查看</button>
+              <button class="btn btn-sm btn-primary">编辑</button>
+            </div>
+          </article>
+          <article class="card card-lg">
+            <div class="card-cover">16 : 9 封面位</div>
+            <h3>零效果</h3>
+            <p>没有阴影，没有圆角，没有渐变。分隔只有一像素的线。</p>
+            <div class="card-actions">
+              <button type="button">收藏</button>
+              <button type="button">分享</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="comp" id="divider">
+        <h2>Divider 分隔线</h2>
+        <p class="desc">1px 线；可带 12px 说明文字；装饰性加 aria-hidden。</p>
+        <div class="divider-label">本周更新</div>
+        <hr class="divider" aria-hidden="true">
+        <div class="demo">
+          <span style="font-size: var(--text-sm);">左</span>
+          <span class="divider-vertical" aria-hidden="true"></span>
+          <span style="font-size: var(--text-sm);">右</span>
+        </div>
+        <hr class="divider divider-dashed" style="max-width: 320px;" aria-hidden="true">
+      </section>
+
+      <section class="comp" id="table">
+        <h2>Table 表格</h2>
+        <p class="desc">表头 12px 大写；数字右对齐；排序给 aria-sort；行高 64。</p>
+        <div style="overflow-x: auto;">
+          <table class="data-table" aria-label="项目数据" style="min-width: 480px;">
+            <thead>
+              <tr><th scope="col">项目</th><th scope="col">状态</th><th scope="col" class="num" aria-sort="descending"><button class="th-sort" type="button">进度<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5"></path></svg></button></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>布局重构</td><td><span class="tag tag-muted">待办</span></td><td class="num">—</td></tr>
+              <tr><td>Token 迁移</td><td><span class="tag tag-solid">已完成</span></td><td class="num">100%</td></tr>
+              <tr><td>组件验收</td><td><span class="tag">进行中</span></td><td class="num">64%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="comp" id="list">
+        <h2>List 列表</h2>
+        <p class="desc">行内主次信息 + 最多两个操作，超出收进更多菜单。</p>
+        <ul class="list">
+          <li class="list-row"><span>图标规范</span><span class="ops"><span class="meta">11 / 18</span><button type="button">编辑</button><button type="button" class="danger">删除</button></span></li>
+          <li class="list-row"><span>暗色模式</span><span class="ops"><span class="meta">11 / 12</span><button type="button">编辑</button></span></li>
+          <li class="list-row"><span>组件验收</span><span class="meta">11 / 08</span></li>
+        </ul>
+      </section>
+
+      <section class="comp" id="descriptions">
+        <h2>Descriptions 描述列表</h2>
+        <p class="desc">键值网格；窄屏一列；长文本换行不截断。</p>
+        <dl class="descriptions">
+          <div><dt>负责人</dt><dd>林</dd></div>
+          <div><dt>状态</dt><dd><span class="tag tag-solid">进行中</span></dd></div>
+          <div><dt>开始日期</dt><dd class="mono">2026-12-02</dd></div>
+          <div><dt>进度</dt><dd class="mono">64%</dd></div>
+        </dl>
+        <dl class="descriptions bordered" style="max-width: 420px;" aria-label="带边框描述">
+          <div><dt>负责人</dt><dd>林</dd></div>
+          <div><dt>状态</dt><dd>进行中</dd></div>
+          <div><dt>开始日期</dt><dd class="mono">2026-12-02</dd></div>
+          <div><dt>进度</dt><dd class="mono">64%</dd></div>
+        </dl>
+      </section>
+
+      <section class="comp" id="typography">
+        <h2>Typography 排版</h2>
+        <p class="desc">六档字号；标题用 medium，正文 16/1.55；数字用等宽。</p>
+        <div class="type-spec" style="width: 100%;">
+          <div><span class="role">display</span><span style="font-size: var(--text-2xl); line-height: var(--leading-tight);">AXIS</span></div>
+          <div><span class="role">title</span><span style="font-size: var(--text-xl);">页面标题</span></div>
+          <div><span class="role">heading</span><span style="font-size: var(--text-lg);">区块标题</span></div>
+          <div><span class="role">body</span><span style="font-size: var(--text-md);">正文十六像素，行高一点五五。</span></div>
+          <div><span class="role">secondary</span><span style="font-size: var(--text-sm); color: var(--color-text-muted);">辅助正文与控件文字。</span></div>
+          <div><span class="role">caption</span><span style="font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted);">标签与说明文字</span></div>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: var(--text-sm);">行内元素：<code class="inline-code">--color-action</code>、<span class="inline-mark">标记文字</span>、<button class="copy-btn" type="button">复制链接</button>。</p>
+      </section>
+
+      <!-- 反馈 -->
+      <section class="comp" id="alert">
+        <h2>Alert 提示</h2>
+        <p class="desc">左侧 2px 状态线；role="alert" 只用于紧急信息。</p>
+        <div class="stack-sm">
+          <div class="alert alert-danger" role="alert">
+            <span class="alert-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 6v4.5M10 13.5v.01"></path></svg></span>
+            <div><strong>提交失败</strong><p>网络中断，草稿已保存在本地。</p></div>
+            <button class="tag-close" aria-label="关闭提示">×</button>
+          </div>
+          <div class="alert alert-warning">
+            <span class="alert-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3 18 16H2z"></path><path d="M10 8.5v3M10 13.8v.01"></path></svg></span>
+            <div><strong>即将到期</strong><p>存储空间将在 3 天后用尽。</p></div>
+          </div>
+          <div class="alert alert-success">
+            <span class="alert-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="m6.5 10.2 2.4 2.3 4.6-4.8"></path></svg></span>
+            <div><strong>已保存</strong><p>全部修改已同步。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="toast">
+        <h2>Toast 轻提示</h2>
+        <p class="desc">单条轻反馈，4 秒消失；role="status"；需确认的内容改用 Modal。</p>
+        <div class="toast-wrap">
+          <div class="toast" role="status">
+            <span class="dot" aria-hidden="true"></span>
+            <span>已加入收藏</span>
+            <button class="tag-close" type="button" aria-label="关闭" style="margin-left: auto;">×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="modal">
+        <h2>Modal 对话框</h2>
+        <p class="desc">焦点锁定、Esc 关闭、关闭后焦点回触发元素；aria-modal。</p>
+        <div class="modal-demo">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="c-modal-title" style="position: static;">
+            <div class="m-confirm">
+              <span class="m-icon" aria-hidden="true">？</span>
+              <div>
+                <h3 id="c-modal-title">删除这个项目？</h3>
+                <p>「布局重构」将被移入回收站，30 天后永久删除。</p>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn">取消</button>
+              <button class="btn btn-danger-solid">确认删除</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="drawer">
+        <h2>Drawer 抽屉</h2>
+        <p class="desc">侧滑面板；关闭按钮、Esc、遮罩点击三条路径齐全。</p>
+        <div class="drawer-demo">
+          <div class="drawer" style="position: static;">
+            <p class="muted">抽屉 · 宽 400</p>
+            <h3 style="font-size: var(--text-lg);">编辑项目信息</h3>
+            <div class="field" style="margin-top: var(--space-sm);">
+              <label class="label" for="d-title">名称</label>
+              <input class="input" id="d-title" type="text" value="布局重构">
+            </div>
+            <div class="modal-actions" style="margin-top: auto;">
+              <button class="btn">取消</button>
+              <button class="btn btn-primary">保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="tooltip">
+        <h2>Tooltip 工具提示</h2>
+        <p class="desc">只承载补充说明；延迟出现；触屏不作为唯一路径。</p>
+        <div class="demo">
+          <span class="tip">
+            <button class="tip-trigger" type="button" aria-describedby="c-tip-del">删除引用</button>
+            <span class="tip-bubble" role="tooltip" id="c-tip-del">此操作会同时移除所有引用</span>
+          </span>
+          <span class="tip">
+            <button class="tip-trigger" type="button" aria-describedby="c-tip-src">查看来源</button>
+            <span class="tip-bubble" role="tooltip" id="c-tip-src">示例内容来自风格包自带的占位数据</span>
+          </span>
+          <span class="tip-bubble always">常显示例：气泡的默认形态</span>
+        </div>
+        <p class="hint">悬停或键盘聚焦触发；触屏提供可见说明入口。</p>
+      </section>
+
+      <section class="comp" id="progress">
+        <h2>Progress 进度条</h2>
+        <p class="desc">2px 轨道；确定态必须给百分比或阶段。</p>
+        <div class="demo-block">
+          <div class="progress-label"><span>上传中</span><span>64%</span></div>
+          <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="上传进度"><span style="width: 64%;"></span></div>
+        </div>
+        <div class="demo" style="margin-top: var(--space-md);">
+          <div class="progress-circle" role="progressbar" aria-label="完成度 64%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="track" cx="32" cy="32" r="28"></circle><circle class="ring" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="63.3"></circle></svg>
+            <span class="mono">64%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="empty">
+        <h2>Empty 空状态</h2>
+        <p class="desc">无数据 / 无结果 / 无权限三类文案不同，均给出口。</p>
+        <div class="demo-grid" style="width: 100%;">
+          <div class="empty">
+            <div class="mark-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32"></rect><path d="M16 18h16M16 24h16M16 30h10"></path></svg></div>
+            <h3>还没有项目</h3>
+            <p>从新建一个空项目开始。</p>
+            <button class="btn btn-primary">新建项目</button>
+          </div>
+          <div class="empty">
+            <div class="mark-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="22" cy="22" r="11"></circle><path d="M30.5 30.5 40 40"></path></svg></div>
+            <h3>没有匹配的结果</h3>
+            <p>试试更换关键词，或清空筛选条件。</p>
+            <button class="btn">清空筛选</button>
+          </div>
+          <div class="empty">
+            <div class="mark-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="22" width="20" height="16"></rect><path d="M19 22v-5a5 5 0 0 1 10 0v5"></path><path d="M24 28v4"></path></svg></div>
+            <h3>没有访问权限</h3>
+            <p>该内容仅对项目成员开放。</p>
+            <button class="btn">申请权限</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="skeleton">
+        <h2>Skeleton 骨架屏</h2>
+        <p class="desc">仅超过 1 秒出现；aria-busy 与真实结构一致；只做透明度循环。</p>
+        <div class="demo-block">
+          <div class="skeleton title"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton short"></div>
+        </div>
+        <div class="skeleton-row" style="max-width: 420px; margin-top: var(--space-md);">
+          <span class="skeleton" aria-hidden="true"></span>
+          <div class="stack-sm">
+            <div class="skeleton title" style="width: 30%;"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton short"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="result">
+        <h2>Result 结果页</h2>
+        <p class="desc">成功 / 失败 / 无权限 / 404；每类给主次两个操作。</p>
+        <div class="result">
+          <div class="r-mark" aria-hidden="true">✓</div>
+          <h3>创建成功</h3>
+          <p>项目已建立，可以开始添加成员了。</p>
+          <div class="r-actions">
+            <button class="btn">返回列表</button>
+            <button class="btn btn-primary">打开项目</button>
+          </div>
+        </div>
+        <div class="result is-error" style="border-top: var(--border-thin) solid var(--color-border);">
+          <div class="r-mark" aria-hidden="true">✕</div>
+          <h3>创建失败</h3>
+          <p>服务暂时不可用，草稿已保存，可稍后重试。</p>
+          <div class="r-actions">
+            <button class="btn">返回编辑</button>
+            <button class="btn btn-primary">重试</button>
+          </div>
+        </div>
+        <div class="result result-404" style="border-top: var(--border-thin) solid var(--color-border);">
+          <div class="r-mark" aria-hidden="true">404</div>
+          <h3>页面不存在</h3>
+          <p>链接可能已失效，或内容已迁移。</p>
+          <div class="r-actions">
+            <button class="btn">返回首页</button>
+            <button class="btn btn-primary">搜索内容</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="notification">
+        <h2>Notification 通知</h2>
+        <p class="desc">堆叠卡片，8 秒或手动关闭；职责不与 Toast 混用。</p>
+        <div class="notification" role="status">
+          <div class="n-body">
+            <div class="n-head">
+              <span class="dot" aria-hidden="true"></span>
+              <h4>导出完成</h4>
+            </div>
+            <p>全部数据已打包，24 小时内可下载。</p>
+            <p style="margin-top: var(--space-xs);"><a class="link-arrow" href="#">下载文件</a></p>
+          </div>
+          <button class="tag-close" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="notification" role="status" style="margin-top: var(--space-sm);">
+          <div class="n-body">
+            <div class="n-head">
+              <span class="dot is-danger" aria-hidden="true"></span>
+              <h4>同步失败</h4>
+            </div>
+            <p>网络中断，已自动保留 3 个本地副本。</p>
+          </div>
+          <button class="tag-close" type="button" aria-label="关闭">×</button>
+        </div>
+      </section>
+
+      <!-- 导航 -->
+      <section class="comp" id="tabs">
+        <h2>Tabs 页签</h2>
+        <p class="desc">role=tablist / tab / tabpanel；左右键切换；选中用 1px 底线。</p>
+        <div class="tabs" role="tablist" aria-label="项目视图">
+          <button class="tab" role="tab" aria-selected="true">全部</button>
+          <button class="tab" role="tab" aria-selected="false">进行中</button>
+          <button class="tab" role="tab" aria-selected="false">已完成</button>
+          <button class="tab" role="tab" aria-selected="false" disabled>归档</button>
+        </div>
+      </section>
+
+      <section class="comp" id="breadcrumb">
+        <h2>Breadcrumb 面包屑</h2>
+        <p class="desc">当前页 aria-current 且不可点；超过 4 级省略中间。</p>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span aria-hidden="true">/</span>
+          <a href="showcase.html">作品</a><span aria-hidden="true">/</span>
+          <span aria-current="page">项目表格</span>
+        </nav>
+        <nav class="breadcrumb" aria-label="长层级面包屑（折叠中间层级）" style="margin-top: var(--space-sm);">
+          <a href="index.html">首页</a><span aria-hidden="true">/</span>
+          <button class="ellipsis" type="button" aria-label="展开中间层级">…</button><span aria-hidden="true">/</span>
+          <a href="showcase.html">作品</a><span aria-hidden="true">/</span>
+          <span aria-current="page">项目表格</span>
+        </nav>
+      </section>
+
+      <section class="comp" id="pagination">
+        <h2>Pagination 分页</h2>
+        <p class="desc">当前页 aria-current；页码超过 7 折叠；点击区 44。</p>
+        <nav class="pagination" aria-label="分页">
+          <span class="p-info">共 168 条</span>
+          <span class="divider-v" aria-hidden="true"></span>
+          <button type="button" aria-label="上一页">‹</button>
+          <button type="button" aria-current="page">1</button>
+          <button type="button">2</button>
+          <button type="button">3</button>
+          <button type="button" aria-hidden="true">…</button>
+          <button type="button">9</button>
+          <button type="button" aria-label="下一页">›</button>
+          <span class="divider-v" aria-hidden="true"></span>
+          <span class="p-info">20 条 / 页</span>
+          <span class="divider-v" aria-hidden="true"></span>
+          <span class="p-jump">前往 <input type="text" inputmode="numeric" aria-label="跳转到第几页"> 页</span>
+        </nav>
+      </section>
+
+      <section class="comp" id="steps">
+        <h2>Steps 步骤条</h2>
+        <p class="desc">当前步 aria-current="step"；横向超过 4 步转纵向。</p>
+        <ol class="steps" aria-label="交付流程">
+          <li class="done"><span>设计</span></li>
+          <li class="done"><span>开发</span></li>
+          <li aria-current="step"><span>验收</span></li>
+        </ol>
+        <ol class="steps" aria-label="含错误步骤的流程" style="margin-top: var(--space-md);">
+          <li class="done"><span>设计</span></li>
+          <li class="is-error"><span>开发</span></li>
+          <li><span>验收</span></li>
+        </ol>
+      </section>
+
+      <section class="comp" id="accordion">
+        <h2>Accordion 折叠面板</h2>
+        <p class="desc">details/summary 或 aria-expanded + aria-controls。</p>
+        <div class="accordion">
+          <details open>
+            <summary>如何覆盖某个 token？</summary>
+            <div class="panel">在 style.md 的 Token 表中按同名覆盖取值，不新增名称。</div>
+          </details>
+          <details>
+            <summary>为什么不用阴影分层？</summary>
+            <div class="panel">1px 线与间距已经足够表达层级，投影只会增加噪音。</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="comp" id="menu">
+        <h2>Menu 菜单</h2>
+        <p class="desc">导航菜单：图标 + 分组 + 选中态 + 子级箭头；层级不超过 3。</p>
+        <nav class="nav-menu" aria-label="站点菜单">
+          <span class="group-title">内容</span>
+          <button type="button" aria-current="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"></rect><path d="M5 6h6M5 9h6M5 12h4"></path></svg>
+            全部项目
+          </button>
+          <button type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 13 1-3 7-7 2 2-7 7-3 1z"></path></svg>
+            草稿箱
+          </button>
+          <button type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5 5 13h6l.5-8.5"></path></svg>
+            回收站
+          </button>
+          <span class="group-title">设置</span>
+          <button type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 13.5c.5-2.5 2.5-3.5 5-3.5s4.5 1 5 3.5"></path></svg>
+            账号
+          </button>
+          <button type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11.5h8l-1-1.5V8a3 3 0 0 0-6 0v2l-1 1.5z"></path><path d="M7 13a1.2 1.2 0 0 0 2 0"></path></svg>
+            通知偏好
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"></path></svg>
+          </button>
+        </nav>
+      </section>
+
+      <section class="comp" id="dropdown">
+        <h2>Dropdown 下拉菜单</h2>
+        <p class="desc">触发器 + 菜单项；上下键、Enter、Esc；危险项隔离。</p>
+        <div class="demo">
+          <button class="btn" type="button" aria-haspopup="menu" aria-expanded="false">更多操作 ▾</button>
+          <div class="menu" style="max-width: 200px;">
+            <button type="button">导出</button>
+            <button type="button">分享</button>
+            <hr>
+            <button type="button" class="danger">删除</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="anchor">
+        <h2>Anchor 锚点</h2>
+        <p class="desc">侧边目录联动高亮；层级不超过 2；平滑滚动尊重 reduced-motion。</p>
+        <nav class="anchor" aria-label="锚点示意" style="max-width: 180px;">
+          <a href="#anchor" aria-current="true">当前组件</a>
+          <a href="#layout">布局</a>
+          <a href="#typography">排版</a>
+        </nav>
+      </section>
+
+      <!-- 选择器 -->
+      <section class="comp" id="segmented">
+        <h2>Segmented 分段控制器</h2>
+        <p class="desc">2–5 项同宽；左右键切换；超出改用 Select。</p>
+        <div class="segmented" role="group" aria-label="视图切换">
+          <button type="button" aria-pressed="true">列表</button>
+          <button type="button" aria-pressed="false">卡片</button>
+          <button type="button" aria-pressed="false">表格</button>
+        </div>
+      </section>
+
+      <section class="comp" id="inputnumber">
+        <h2>InputNumber 数字输入</h2>
+        <p class="desc">步长 / 精度 / 范围可见；边界按钮禁用；非法字符给提示。</p>
+        <div class="stepper">
+          <button type="button" aria-label="减少">−</button>
+          <input type="text" value="3" inputmode="numeric" aria-label="数量">
+          <button type="button" aria-label="增加" disabled>+</button>
+        </div>
+      </section>
+
+      <section class="comp" id="slider">
+        <h2>Slider 滑块</h2>
+        <p class="desc">role=slider + aria-valuenow；方向键 / Home / End；方形滑钮。</p>
+        <div class="slider">
+          <span class="slider-track">
+            <span class="slider-fill" style="width: 60%;"></span>
+            <span class="slider-knob" style="left: 60%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="字号"></span>
+          </span>
+          <span class="slider-value">60</span>
+        </div>
+        <div class="slider with-marks">
+          <span class="slider-track">
+            <span class="slider-fill" style="width: 60%;"></span>
+            <span class="slider-knob" style="left: 60%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="行距"></span>
+            <span class="slider-marks" aria-hidden="true"><span>0</span><span>1.5</span><span>2.0</span></span>
+          </span>
+          <span class="slider-value">1.75</span>
+        </div>
+      </section>
+
+      <section class="comp" id="datepicker">
+        <h2>DatePicker 日期选择</h2>
+        <p class="desc">支持手输与面板；方向键 / Enter / Esc；今天描边、选中填充。</p>
+        <div class="demo" style="align-items: flex-start;">
+          <div class="datepicker">
+            <label class="label" for="c-date">开始日期</label>
+            <input class="input" id="c-date" type="text" value="2026-12-02">
+            <div class="datepicker-panel" aria-label="日期面板">
+              <div class="datepicker-head"><span aria-hidden="true">‹</span><span>2026 年 12 月</span><span aria-hidden="true">›</span></div>
+              <div class="datepicker-grid">
+                <span class="week">一</span><span class="week">二</span><span class="week">三</span><span class="week">四</span><span class="week">五</span><span class="week">六</span><span class="week">日</span>
+                <span class="is-out">30</span><span>1</span><span class="is-today is-selected">2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                <span>28</span><span>29</span><span>30</span><span>31</span><span class="is-out">1</span><span class="is-out">2</span><span class="is-out">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="popover">
+        <h2>Popover 气泡卡片</h2>
+        <p class="desc">点击外部 / Esc 关闭；复杂表单改用 Modal。</p>
+        <div class="popover" role="dialog" aria-label="补充信息">
+          <h4>关于网格</h4>
+          <p>所有元素落在同一套纵线上；间距用 Space，不用空 div。</p>
+          <p style="margin-top: var(--space-xs);"><a class="link-arrow" href="#layout">查看布局</a></p>
+        </div>
+      </section>
+
+      <section class="comp" id="popconfirm">
+        <h2>Popconfirm 确认气泡</h2>
+        <p class="desc">默认焦点在取消；不可逆操作改用 Modal。</p>
+        <div class="popconfirm" role="dialog" aria-label="确认归档">
+          <span class="pc-title">归档这个项目？</span>
+          <span class="pc-desc">归档后不再出现在列表中，可随时恢复。</span>
+          <div class="pc-actions">
+            <button class="btn btn-sm">取消</button>
+            <button class="btn btn-sm btn-danger">归档</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="cascader">
+        <h2>Cascader 级联选择</h2>
+        <p class="desc">已选路径可视化；左右切列、Esc 关闭。</p>
+        <div class="cascader" aria-label="地区选择">
+          <ul>
+            <li aria-selected="true">浙江</li>
+            <li aria-selected="false">江苏</li>
+            <li aria-selected="false">福建</li>
+          </ul>
+          <ul>
+            <li aria-selected="true">杭州</li>
+            <li aria-selected="false">宁波</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="comp" id="autocomplete">
+        <h2>AutoComplete 自动完成</h2>
+        <p class="desc">防抖；匹配高亮不用彩色；上下键 + Enter；空结果给提示。</p>
+        <div class="autocomplete" style="width: 260px;">
+          <label class="label" for="c-auto">标签</label>
+          <input class="input" id="c-auto" type="text" value="对齐" autocomplete="off">
+          <ul class="suggest" aria-label="输入建议">
+            <li aria-selected="true"><b>对齐</b>优先</li>
+            <li aria-selected="false"><b>对齐</b>与网格</li>
+            <li class="none">无更多匹配</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="comp" id="transfer">
+        <h2>Transfer 穿梭框</h2>
+        <p class="desc">双栏 + 移动按钮；显示已选计数；窄屏改上下布局。</p>
+        <div class="transfer" aria-label="字段穿梭">
+          <div class="transfer-panel">
+            <header><span>待选 3</span><button type="button">全选</button></header>
+            <ul>
+              <li><input type="checkbox" checked>标题</li>
+              <li><input type="checkbox">负责人</li>
+              <li><input type="checkbox">日期</li>
+            </ul>
+          </div>
+          <div class="transfer-actions">
+            <button class="btn btn-sm" type="button" aria-label="移到右侧">›</button>
+            <button class="btn btn-sm" type="button" aria-label="移到左侧">‹</button>
+          </div>
+          <div class="transfer-panel">
+            <header><span>已选 1</span></header>
+            <ul>
+              <li><input type="checkbox" checked>进度</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="tree">
+        <h2>Tree 树</h2>
+        <p class="desc">缩进节点 + 展开箭头；上下 / 左右 / Enter；层级建议不超过 4。</p>
+        <ul class="tree" aria-label="项目目录">
+          <li>
+            <button type="button" aria-expanded="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m4 6.5 4 4 4-4"></path></svg>
+              2026 年
+            </button>
+            <ul>
+              <li><button type="button" aria-current="true"><span class="twig">·</span>十二月</button></li>
+              <li><button type="button"><span class="twig">·</span>十一月</button></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="comp" id="rate">
+        <h2>Rate 评分</h2>
+        <p class="desc">5 个线性图形 + 文字结果；键盘左右调整；不能只靠颜色。</p>
+        <div class="rate" role="group" aria-label="评分">
+          <button type="button" class="on" aria-label="1 星"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M10 2.5l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L10 13.9l-4.7 2.7 1.1-5.1L2.5 8l5.2-.6z"></path></svg></button>
+          <button type="button" class="on" aria-label="2 星"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M10 2.5l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L10 13.9l-4.7 2.7 1.1-5.1L2.5 8l5.2-.6z"></path></svg></button>
+          <button type="button" class="on" aria-label="3 星"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M10 2.5l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L10 13.9l-4.7 2.7 1.1-5.1L2.5 8l5.2-.6z"></path></svg></button>
+          <button type="button" class="on" aria-label="4 星"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M10 2.5l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L10 13.9l-4.7 2.7 1.1-5.1L2.5 8l5.2-.6z"></path></svg></button>
+          <button type="button" aria-label="5 星"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M10 2.5l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L10 13.9l-4.7 2.7 1.1-5.1L2.5 8l5.2-.6z"></path></svg></button>
+          <output>4.0 / 5</output>
+        </div>
+      </section>
+
+      <section class="comp" id="calendar">
+        <h2>Calendar 日历</h2>
+        <p class="desc">今天描边、选中填充；事件点 4px；键盘可切换日期。</p>
+        <div class="calendar" aria-label="十二月日历">
+          <div class="cal-head"><button type="button" aria-label="上个月">‹</button><span>2026 年 12 月</span><button type="button" aria-label="下个月">›</button></div>
+          <div class="cal-grid">
+            <span class="week">一</span><span class="week">二</span><span class="week">三</span><span class="week">四</span><span class="week">五</span><span class="week">六</span><span class="week">日</span>
+            <span class="is-out">30</span><span>1</span><span class="is-today is-selected has-event">2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span><span class="has-event">10</span><span>11</span><span>12</span><span>13</span>
+            <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+            <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+            <span>28</span><span>29</span><span>30</span><span>31</span><span class="is-out">1</span><span class="is-out">2</span><span class="is-out">3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据与媒体 -->
+      <section class="comp" id="timeline">
+        <h2>Timeline 时间轴</h2>
+        <p class="desc">竖线 + 方角节点；状态不只靠颜色；时间戳 12px。</p>
+        <ol class="timeline" aria-label="交付记录">
+          <li class="is-done"><time datetime="2026-11-28">11-28</time><p>建立项目</p></li>
+          <li class="is-done"><time datetime="2026-12-01">12-01</time><p>完成开发</p></li>
+          <li class="is-current" aria-current="step"><time datetime="2026-12-02">12-02</time><p>等待验收</p></li>
+        </ol>
+      </section>
+
+      <section class="comp" id="statistic">
+        <h2>Statistic 统计数值</h2>
+        <p class="desc">等宽数字；趋势必须带「上升 / 下降」文字。</p>
+        <div class="stat">
+          <span class="stat-label">本月完成</span>
+          <span class="stat-value">48<small>个</small></span>
+          <span class="stat-trend">上升 12.5%（环比）</span>
+        </div>
+      </section>
+
+      <section class="comp" id="carousel">
+        <h2>Carousel 走马灯</h2>
+        <p class="desc">间隔不小于 5 秒；提供暂停；reduced-motion 关闭自动播放。</p>
+        <div class="carousel">
+          <div class="slide">ALIGN</div>
+          <div class="carousel-bar">
+            <button type="button" aria-label="上一张">‹</button>
+            <div class="dots" role="img" aria-label="第 1 张，共 3 张"><span class="on"></span><span></span><span></span></div>
+            <button type="button" aria-label="暂停自动播放">暂停</button>
+            <button type="button" aria-label="下一张">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="comp" id="image">
+        <h2>Image 图片</h2>
+        <p class="desc">固定比例容器防抖动；提供替代文本与失败占位。</p>
+        <figure class="figure">
+          <div class="ph">16 : 9 图像位</div>
+          <figcaption>固定比例容器，加载前后不改变高度。</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="ph ph-fail">加载失败 · 点击重试</div>
+          <figcaption>失败占位保持同一比例，不跳动。</figcaption>
+        </figure>
+      </section>
+
+      <section class="comp" id="badge">
+        <h2>Badge / Spinner / Kbd</h2>
+        <p class="desc">圆点表示有新内容需 role="img" + 标签；加载环；键帽。</p>
+        <div class="demo">
+          <span class="dot" role="img" aria-label="有新内容"></span>
+          <span class="spinner" role="status" aria-label="加载中"></span>
+          <span class="muted">按 <kbd>⌘</kbd> <kbd>K</kbd> 打开命令面板</span>
+        </div>
+      </section>
+
+      <section class="comp" id="badge-count">
+        <h2>Badge 计数</h2>
+        <p class="desc">0 / 1–99 / 99+；偏移 8 不遮挡宿主；无数字时用圆点。</p>
+        <div class="demo">
+          <span class="tag" style="position: relative; margin-right: var(--space-xs);">消息<span class="badge" style="position: absolute; top: -8px; right: -8px;">12</span></span>
+          <span class="tag" style="position: relative;">通知<span class="badge" style="position: absolute; top: -8px; right: -8px;">99+</span></span>
+        </div>
+      </section>
+
+      <section class="comp" id="layout">
+        <h2>Layout / Grid / Space</h2>
+        <p class="desc">12 列栅格；窄屏堆叠为 1 列；间距用 Space，不用空 div。</p>
+        <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-2xs); width: 100%;">
+          <span style="grid-column: span 6; height: 40px; border: var(--border-thin) solid var(--color-border); background: var(--color-surface-muted);"></span>
+          <span style="grid-column: span 3; height: 40px; border: var(--border-thin) solid var(--color-border); background: var(--color-surface-muted);"></span>
+          <span style="grid-column: span 3; height: 40px; border: var(--border-thin) solid var(--color-border); background: var(--color-surface-muted);"></span>
+        </div>
+        <div class="grid-2 demo-block">
+          <div class="card card-sm"><p>8 / 12</p></div>
+          <div class="card card-sm"><p>4 / 12</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">Axis Design · 极简主义风格包 · 组件契约 v1</div>
+  </footer>
+
+  <script src="theme.js?v=4" defer></script>
+  <script>
+// 可勾选标签：点击切换选中态
+    document.querySelectorAll(".tag.checkable").forEach(function (tag) {
+      tag.addEventListener("click", function () {
+        var on = tag.getAttribute("aria-pressed") === "true";
+        tag.setAttribute("aria-pressed", String(!on));
+        tag.classList.toggle("tag-checked", !on);
+      });
+    });
+
+    var part = document.getElementById("c-chk-part");
+    if (part) part.indeterminate = true;
+
+    document.querySelectorAll("[data-listbox]").forEach(function (box) {
+      var trigger = box.querySelector(".listbox-trigger");
+      var menu = box.querySelector(".listbox-menu");
+      var value = trigger.querySelector("span");
+      var options = Array.prototype.slice.call(menu.querySelectorAll(".listbox-option"));
+
+      function close() {
+        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      }
+
+      trigger.addEventListener("click", function () {
+        var open = trigger.getAttribute("aria-expanded") === "true";
+        menu.hidden = open;
+        trigger.setAttribute("aria-expanded", String(!open));
+        if (!open) {
+          var current = options.filter(function (o) { return o.getAttribute("aria-selected") === "true"; })[0] || options[0];
+          current.focus();
+        }
+      });
+
+      menu.addEventListener("click", function (event) {
+        var option = event.target.closest(".listbox-option");
+        if (!option) return;
+        options.forEach(function (o) { o.setAttribute("aria-selected", String(o === option)); });
+        value.textContent = option.textContent;
+        close();
+        trigger.focus();
+      });
+
+      box.addEventListener("keydown", function (event) {
+        if (menu.hidden) return;
+        if (event.key === "Escape") {
+          close();
+          trigger.focus();
+        }
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          var i = options.indexOf(document.activeElement);
+          var next = event.key === "ArrowDown" ? Math.min(i + 1, options.length - 1) : Math.max(i - 1, 0);
+          options[next].focus();
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!box.contains(event.target)) close();
+      });
+    });
+  </script>
+</body>
+</html>
