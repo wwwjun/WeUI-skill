@@ -15,7 +15,9 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 | `styles/<风格>/preview/` | 预览：`index` 规范首页 / `components` 55 组件+侧栏 / `showcase` 作品 / `list` / `form` / `article`；`theme.css` + `theme.js`，深浅按钮切换 |
 | `references/foundations.md` | 可选：栅格、排版、层级、响应式、数据格式、文案、国际化等风格无关细则 |
 | `references/components.md` | 可选：55 类组件的结构、状态、键盘、无障碍底线 |
-| `tokens.json` / `tokens.dark.json` | 可选：中性基准值，仅供构建导出，生成页面时不必读 |
+| `references/implementation.md` | 可选：命名约定、文件组织、参考实现范式（AI 生成组件库时读） |
+| `references/platform-mapping.md` | 可选：token 到 Web / iOS / Android / Tailwind 的映射规则 |
+| `tokens/design-tokens.json` | 可选：中性基准值（W3C 格式，light/dark），仅供构建导出，生成页面时不必读 |
 
 现有风格：`minimal`（极简主义）、`song-aesthetic`（宋代美学）。
 
@@ -25,6 +27,17 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 2. 需要更细的交互底线（键盘顺序、aria、错误处理）时再查 `references/components.md`；需要栅格、国际化等细项时查 `references/foundations.md`。不要预先全读。
 3. 输出的页面只引用语义 token 名，不写字面色值、零散字号与魔法 z-index。
 4. 深浅同页切换：只换 token 值，不改结构、间距、字号、动效。
+
+## 任务 → 必读路由
+
+| 任务 | 必读 | 按需 |
+|---|---|---|
+| 生成一个页面 / 落地页 | 该风格 `style.md` | foundations 响应式小节 |
+| 实现某个组件（目标框架） | `style.md` 对应行 + `components.md` 对应行 | `implementation.md` 范式、`platform-mapping.md` |
+| 从零搭组件库 | `style.md` + `components.md` 全文 + `implementation.md` | `a11y-checklist.json` 验收 |
+| 跨端（iOS/Android）实现 | `style.md` + `platform-mapping.md` | `components.md` 平台差异备忘 |
+| 深色模式接入 | `style.md` Token 表 | foundations 深色模式 |
+| 校验产出 | `scripts/verify.py` | `a11y-checklist.json` |
 
 ## 不可让位的底线
 
@@ -36,6 +49,17 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 
 ## 新增风格
 
-1. 复制 `styles/minimal/style.md` 为 `styles/<新风格>/style.md`，只改其中数值与规则，保持结构不变。
+1. 复制 `styles/minimal/style.md` 为 `styles/<新风格>/style.md`，只改其中数值与规则，保持结构不变；文件头部更新版本号与变更记录。
 2. 在预览目录放 `theme.css` + `theme.js`，用同一组 token 名映射新值，验证 320 / 768 / 1280 三档与深浅对比度。
 3. 不得新增 token 名称；不得放宽 `references/` 中的状态、点击区与键盘契约。
+
+**新增风格 checklist**（完成逐项勾选）：
+
+- [ ] `style.md`：Token 表 19 色浅/深齐全、55 组件行齐全、头部版本与变更记录
+- [ ] `preview/theme.css`：`:root` 与 `[data-theme="dark"]` 19 变量齐全、无 `box-shadow` 字面阴影（除非 style.md 声明 elevation 有效）
+- [ ] `preview/index.html`：规范首页（色板/字号/间距/尺寸/规则/入口）
+- [ ] `preview/components.html`：左侧折叠分组 55 链接 ↔ 55 个 `<section id>` 一一对应
+- [ ] `preview/showcase.html` + 统一导航 + 主题开关（Switch 形态、滑钮内图标）
+- [ ] 运行 `python3 scripts/verify.py` 零错误
+- [ ] 浏览器抽测：深浅切换、320/768/1280 无横向溢出、控制台无错
+- [ ] 更新本文件目录表与「现有风格」行

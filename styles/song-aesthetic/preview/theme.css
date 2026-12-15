@@ -1843,7 +1843,7 @@ button.theme-toggle svg {
 .tag.tag-checked { background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
 
 .avatar-wrap { position: relative; display: inline-flex; }
-.avatar-wrap .dot { position: absolute; top: 0; right: 0; box-shadow: 0 0 0 2px var(--color-surface); }
+.avatar-wrap .dot { position: absolute; top: 0; right: 0; outline: 2px solid var(--color-surface); }
 
 .card-cover {
   display: grid;

@@ -1,0 +1,431 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "平台中立语义 token 基准（中性默认）。风格包在 style.md 中覆盖同名 token 的值，不新增名称；键集合必须 ⊆ 本文件 light 的登记集合。",
+  "light": {
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "#F7F7F8"
+      },
+      "surface": {
+        "$value": "#FFFFFF"
+      },
+      "surface-muted": {
+        "$value": "#EFEFF2"
+      },
+      "text": {
+        "$value": "#171717"
+      },
+      "text-muted": {
+        "$value": "#52525B"
+      },
+      "text-inverse": {
+        "$value": "#FFFFFF"
+      },
+      "border": {
+        "$value": "#E4E4E7"
+      },
+      "border-strong": {
+        "$value": "#A1A1AA"
+      },
+      "action": {
+        "$value": "#18181B"
+      },
+      "action-hover": {
+        "$value": "#27272A"
+      },
+      "action-active": {
+        "$value": "#3F3F46"
+      },
+      "on-action": {
+        "$value": "#FAFAFA"
+      },
+      "focus-ring": {
+        "$value": "#2563EB"
+      },
+      "danger": {
+        "$value": "#DC2626"
+      },
+      "danger-hover": {
+        "$value": "#B91C1C"
+      },
+      "warning": {
+        "$value": "#B45309"
+      },
+      "success": {
+        "$value": "#15803D"
+      },
+      "selection": {
+        "$value": "#E4E4E7"
+      },
+      "scrim": {
+        "$value": "#17171766"
+      }
+    },
+    "typography": {
+      "font": {
+        "heading": {
+          "$type": "fontFamily",
+          "$value": "Inter, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif"
+        },
+        "body": {
+          "$type": "fontFamily",
+          "$value": "Inter, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif"
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": "'JetBrains Mono', ui-monospace, Menlo, monospace"
+        }
+      },
+      "size": {
+        "$type": "fontSize",
+        "xs": {
+          "$value": "12px"
+        },
+        "sm": {
+          "$value": "14px"
+        },
+        "md": {
+          "$value": "16px"
+        },
+        "lg": {
+          "$value": "20px"
+        },
+        "xl": {
+          "$value": "24px"
+        },
+        "2xl": {
+          "$value": "32px"
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "tight": {
+          "$value": 1.2
+        },
+        "snug": {
+          "$value": 1.4
+        },
+        "normal": {
+          "$value": 1.6
+        },
+        "relaxed": {
+          "$value": 1.8
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400
+        },
+        "medium": {
+          "$value": 500
+        },
+        "semibold": {
+          "$value": 600
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "2xs": {
+        "$value": "4px"
+      },
+      "xs": {
+        "$value": "8px"
+      },
+      "sm": {
+        "$value": "12px"
+      },
+      "md": {
+        "$value": "16px"
+      },
+      "lg": {
+        "$value": "24px"
+      },
+      "xl": {
+        "$value": "32px"
+      },
+      "2xl": {
+        "$value": "48px"
+      },
+      "page-gutter": {
+        "$value": "24px"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "control-sm": {
+        "$value": "32px"
+      },
+      "control-md": {
+        "$value": "40px"
+      },
+      "control-lg": {
+        "$value": "48px"
+      },
+      "icon-sm": {
+        "$value": "16px"
+      },
+      "icon-md": {
+        "$value": "20px"
+      },
+      "icon-lg": {
+        "$value": "24px"
+      },
+      "touch-min": {
+        "$value": "44px"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": {
+        "$value": "0px"
+      },
+      "sm": {
+        "$value": "4px"
+      },
+      "md": {
+        "$value": "8px"
+      },
+      "lg": {
+        "$value": "12px"
+      },
+      "full": {
+        "$value": "999px"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "thin": {
+        "$value": "1px"
+      },
+      "medium": {
+        "$value": "2px"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "none": {
+        "$value": {
+          "color": "#00000000",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "0px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "color": "#00000014",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        }
+      },
+      "md": {
+        "$value": {
+          "color": "#0000001A",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "8px",
+          "spread": "0px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "color": "#00000024",
+          "offsetX": "0px",
+          "offsetY": "12px",
+          "blur": "24px",
+          "spread": "0px"
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "fast": {
+          "$value": "150ms"
+        },
+        "base": {
+          "$value": "220ms"
+        },
+        "slow": {
+          "$value": "320ms"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "standard": {
+          "$value": [
+            0.4,
+            0,
+            0.2,
+            1
+          ]
+        },
+        "emphasized": {
+          "$value": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "decelerate": {
+          "$value": [
+            0,
+            0,
+            0.2,
+            1
+          ]
+        }
+      }
+    },
+    "breakpoint": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "640px"
+      },
+      "md": {
+        "$value": "768px"
+      },
+      "lg": {
+        "$value": "1024px"
+      },
+      "xl": {
+        "$value": "1280px"
+      },
+      "2xl": {
+        "$value": "1536px"
+      }
+    },
+    "z-index": {
+      "$type": "number",
+      "base": {
+        "$value": 0
+      },
+      "dropdown": {
+        "$value": 100
+      },
+      "sticky": {
+        "$value": 200
+      },
+      "overlay": {
+        "$value": 300
+      },
+      "modal": {
+        "$value": 400
+      },
+      "toast": {
+        "$value": 500
+      },
+      "tooltip": {
+        "$value": 600
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "#101011"
+      },
+      "surface": {
+        "$value": "#18181B"
+      },
+      "surface-muted": {
+        "$value": "#27272A"
+      },
+      "text": {
+        "$value": "#F4F4F5"
+      },
+      "text-muted": {
+        "$value": "#A1A1AA"
+      },
+      "text-inverse": {
+        "$value": "#101011"
+      },
+      "border": {
+        "$value": "#2E2E33"
+      },
+      "border-strong": {
+        "$value": "#52525B"
+      },
+      "action": {
+        "$value": "#FAFAFA"
+      },
+      "action-hover": {
+        "$value": "#E4E4E7"
+      },
+      "action-active": {
+        "$value": "#D4D4D8"
+      },
+      "on-action": {
+        "$value": "#101011"
+      },
+      "focus-ring": {
+        "$value": "#93C5FD"
+      },
+      "danger": {
+        "$value": "#F87171"
+      },
+      "danger-hover": {
+        "$value": "#FCA5A5"
+      },
+      "warning": {
+        "$value": "#FCD34D"
+      },
+      "success": {
+        "$value": "#86EFAC"
+      },
+      "selection": {
+        "$value": "#3F3F46"
+      },
+      "scrim": {
+        "$value": "#000000A6"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "none": {
+        "$value": {
+          "color": "#00000000",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "0px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "color": "#00000066",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        }
+      },
+      "md": {
+        "$value": {
+          "color": "#00000080",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "8px",
+          "spread": "0px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "color": "#000000A6",
+          "offsetX": "0px",
+          "offsetY": "12px",
+          "blur": "24px",
+          "spread": "0px"
+        }
+      }
+    }
+  }
+}

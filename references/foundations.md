@@ -168,12 +168,11 @@
 | 文件 | 作用 |
 |---|---|
 | `<风格>/style.md` | **单一来源**：浅色与深色取值同表并列，另含规则与 55 类组件取值 |
-| `tokens.json` | 可选中性浅色基准，仅供构建导出 |
-| `tokens.dark.json` | 可选中性深色基准，只含 `color` 与 `elevation` |
+| `tokens/design-tokens.json` | 可选中性基准（W3C Design Tokens 格式，`light`/`dark` 两组），仅供构建导出与跨平台映射 |
 
 - 风格的全部取值（浅/深）内嵌在 `style.md` 的 Token 表中，名称两套一致，只换值。
 - 两套模式互斥：同一页面只启用一套，不得浅色与深色 token 同时生效。
-- 深色只覆盖值，不新增名称；键集合必须 ⊆ `tokens.json` 的登记集合。
+- 深色只覆盖值，不新增名称；键集合必须 ⊆ `tokens/design-tokens.json` 中 `light` 的登记集合。
 - `style.md` 中的 token 表即合并后的最终值，使用时直接映射为技术实现的变量，无需再逐层合并。
 - 切换模式只换 token 值，布局、间距、字号、组件结构一律不变。
 

@@ -1,0 +1,38 @@
+{
+  "$description": "组件实现的机器可读验收断言。AI 生成组件库后逐项执行；选择器为伪代码，按目标框架适配。所有值为硬性要求，来源见 references/components.md 与各风格 style.md。",
+  "global": [
+    { "id": "focus-ring", "assert": "所有可交互元素 :focus-visible 时有 2px 实线外描边，offset 2px", "forbid": "outline:none 且无替代" },
+    { "id": "touch-target", "assert": "可交互元素实际点击区 ≥ 44px（视觉高度可小于）" },
+    { "id": "sizes", "assert": "控件高度 ∈ {32, 40, 48}；同一表单/工具条内不混档" },
+    { "id": "no-shadow", "assert": "样式声明中不出现 box-shadow / text-shadow（elevation 恒为 none）" },
+    { "id": "token-only", "assert": "组件样式只引用语义 token，无字面色值/字号/间距" },
+    { "id": "not-color-only", "assert": "任何状态（error/success/selected/disabled）除颜色外至少有一种非颜色信号" }
+  ],
+  "perComponent": {
+    "Button": ["五态齐全；loading 时 aria-busy 且保留原宽度；disabled 用原生属性"],
+    "Input/Textarea": ["label[for] 关联；error 时 aria-invalid=true 且 aria-describedby 指向错误文案节点"],
+    "Select": ["触发器 aria-haspopup=listbox + aria-expanded；选项 role=option；上下键移动 aria-activedescendant 或焦点，Enter 选中，Esc 关闭回焦"],
+    "Checkbox/Radio": ["整行点击区 ≥44；半选态 aria-checked=mixed"],
+    "Switch": ["role=switch；位置为状态第二信号；空格键切换"],
+    "Modal": ["打开时焦点进入面板且 Tab 被锁定；Esc 关闭；关闭后焦点回触发器；aria-modal=true 且有 role=dialog + 可访问名称"],
+    "Drawer": ["三条关闭路径：关闭按钮 / Esc / 遮罩点击；焦点锁定同 Modal"],
+    "Tabs": ["role=tablist/tab/tabpanel；左右键切换；aria-selected 同步"],
+    "Dropdown/Menu": ["上下键漫游（roving tabindex）；Esc 关闭；危险项与普通项有分隔或隔离"],
+    "Tooltip": ["role=tooltip 且触发器 aria-describedby 关联；延迟 ≥300ms；触屏有替代路径"],
+    "Pagination": ["当前页 aria-current=page 且不可点"],
+    "Table": ["th 有 scope；可排序表头 aria-sort；空/加载态可见"],
+    "Progress": ["role=progressbar；不确定态仍有可读的阶段文案"],
+    "Toast": ["role=status；自动消失默认 4s；悬停暂停；不承载需确认的内容"],
+    "Notification": ["可手动关闭；与 Toast 职责分离"],
+    "Accordion": ["aria-expanded + aria-controls（或原生 details/summary）"],
+    "Steps": ["当前步 aria-current=step"],
+    "Carousel": ["自动播放 ≥5s 且可暂停；reduced-motion 下禁自动播放"],
+    "Upload": ["单文件失败不影响其他；失败有原因与重试"],
+    "Form": ["失焦校验格式、提交校验全部；失败滚动到首个错误字段并聚焦"],
+    "浮层组件通用": ["打开 aria-expanded 同步；Esc/外部点击关闭；关闭后焦点回触发器"]
+  },
+  "theme": [
+    { "id": "dark-switch", "assert": "深浅只换 token 值；切换不改结构/间距/字号" },
+    { "id": "mode-exclusive", "assert": "同一时刻只有一套模式生效；初始化先读存储再读 prefers-color-scheme，无闪烁" }
+  ]
+}
