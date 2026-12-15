@@ -26,6 +26,16 @@ COLOR_NAMES = ["bg","surface","surface-muted","text","text-muted","text-inverse"
                "border-strong","action","action-hover","action-active","on-action","focus-ring",
                "danger","danger-hover","warning","success","selection","scrim"]
 
+COMPONENT_NAMES = ["Button", "Link", "Input", "Textarea", "Select", "Checkbox / Radio", "Switch",
+                   "Search", "Upload", "Tag", "Avatar", "Card", "Divider", "Table", "List",
+                   "Descriptions", "Typography", "Alert", "Toast", "Modal", "Drawer", "Notification",
+                   "Result", "Empty", "Skeleton", "Progress", "Badge / Spinner / Kbd", "Badge 计数",
+                   "Tabs", "Breadcrumb", "Pagination", "Steps", "Accordion", "Menu", "Dropdown",
+                   "Anchor", "Segmented", "InputNumber", "Slider", "DatePicker", "Popover",
+                   "Popconfirm", "Cascader / TreeSelect", "AutoComplete", "Transfer", "Tree", "Rate",
+                   "Calendar", "Timeline", "Statistic", "Carousel", "Image", "Form",
+                   "Layout / Grid / Space"]
+
 def parse_style_colors(md_text):
     light, dark, seen = {}, {}, False
     for line in md_text.splitlines():
@@ -38,6 +48,21 @@ def parse_style_colors(md_text):
             elif line.startswith("|") and not line.startswith("|--"):
                 break
     return light, dark
+
+def _lum(h):
+    r, g, b = (int(h[i:i+2], 16) / 255 for i in (1, 3, 5))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = f(r), f(g), f(b)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+def _ratio(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+CONTRAST_COMBOS = [("text", "bg|surface", 4.5), ("text-muted", "bg|surface", 4.5),
+                   ("on-action", "action", 4.5), ("danger", "bg|surface", 4.5),
+                   ("warning", "bg|surface", 4.5), ("success", "bg|surface", 4.5),
+                   ("focus-ring", "bg", 3.0), ("border-strong", "bg|surface", 3.0)]
 
 def parse_css_vars(css_text, block):
     m = re.search(re.escape(block) + r"\s*\{(.*?)\}", css_text, re.S)
@@ -63,6 +88,20 @@ for style in sorted((ROOT / "styles").iterdir()):
         if key not in dark_vars: errors.append(f"[{name}] theme.css dark 缺 {key}")
         elif nm in dark and dark_vars[key].upper() != dark[nm].upper():
             errors.append(f"[{name}] {key} 深色不一致: md={dark[nm]} css={dark_vars[key]}")
+
+    # 3b. WCAG 对比度：正文 4.5:1，图形/焦点 3:1
+    for mode, pal in (("浅", light), ("深", dark)):
+        for tok, bgs, need in CONTRAST_COMBOS:
+            for bg in bgs.split("|"):
+                if tok in pal and bg in pal and pal[tok].startswith("#") and len(pal[tok]) == 7:
+                    r = _ratio(pal[tok], pal[bg])
+                    if r < need:
+                        errors.append(f"[{name}] {mode} {tok} on {bg} = {r:.2f}:1 < {need}")
+
+    # 3c. style.md 55 组件行齐全
+    missing = [n for n in COMPONENT_NAMES if f"\n| {n} |" not in md]
+    if missing:
+        errors.append(f"[{name}] style.md 缺组件行: {missing}")
 
     # 4. 组件页：侧栏链接 ↔ 锚点小节
     comp = style / "preview/components.html"

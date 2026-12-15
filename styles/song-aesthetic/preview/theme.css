@@ -7,7 +7,7 @@
   --color-text-muted: #6F6A5F;
   --color-text-inverse: #FBF8F0;
   --color-border: #DCD3C3;
-  --color-border-strong: #B7AC97;
+  --color-border-strong: #8F8471;
   --color-action: #43554A;
   --color-action-hover: #38483E;
   --color-action-active: #2F3D34;
@@ -15,7 +15,7 @@
   --color-focus-ring: #43554A;
   --color-danger: #9E3B2C;
   --color-danger-hover: #87301F;
-  --color-warning: #A9762A;
+  --color-warning: #8A5E20;
   --color-success: #4C6747;
   --color-selection: #E4E9E0;
   --color-scrim: #2E2C2766;
@@ -1504,7 +1504,7 @@ kbd {
   --color-text-muted: #9C9384;
   --color-text-inverse: #15130F;
   --color-border: #2F2A22;
-  --color-border-strong: #4B4438;
+  --color-border-strong: #807868;
   --color-action: #9DB4A6;
   --color-action-hover: #B0C4B8;
   --color-action-active: #C3D3C9;

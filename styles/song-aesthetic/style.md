@@ -1,7 +1,7 @@
 # 宋代美学 Song Aesthetic
 
-> 版本 1.1 · 2026-12-15
-> 变更记录：1.1 — 单文件化、首页改为规范介绍、55 组件补全与侧栏导航、AntD 对齐（21 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
+> 版本 1.2 · 2026-12-15
+> 变更记录：1.2 — 无障碍修正：浅色 warning 加深至 #8A5E20（4.5:1 达标）、border-strong 浅 #8F8471 / 深 #807868（≥3:1）；1.1 — 单文件化、首页改为规范介绍、55 组件补全与侧栏导航、AntD 对齐（21 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
 
 克制、留白、釉色与墨色。米白底、墨色字、青瓷绿作唯一点缀；标题宋体、正文黑体；层级靠留白与 1px 细线，阴影近乎不可见。适配品牌站、文化内容、阅读与营销长页；不适合高密度后台与强警示操作台。
 
@@ -20,7 +20,7 @@
 | text-muted | #6F6A5F | #9C9384 |
 | text-inverse | #FBF8F0 | #15130F |
 | border | #DCD3C3 | #2F2A22 |
-| border-strong | #B7AC97 | #4B4438 |
+| border-strong | #8F8471 | #807868 |
 | action | #43554A | #9DB4A6 |
 | action-hover | #38483E | #B0C4B8 |
 | action-active | #2F3D34 | #C3D3C9 |
@@ -28,7 +28,7 @@
 | focus-ring | #43554A | #B0C4B8 |
 | danger | #9E3B2C | #D27A68 |
 | danger-hover | #87301F | #E0917F |
-| warning | #A9762A | #D2A45C |
+| warning | #8A5E20 | #D2A45C |
 | success | #4C6747 | #9CB894 |
 | selection | #E4E9E0 | #2E3A32 |
 | scrim | #2E2C2766 | #000000A6 |
