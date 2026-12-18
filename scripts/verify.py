@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""规范包一致性校验：token 表 ↔ 预览 CSS、组件页锚点、违禁样式、JSON 有效、引用完整。"""
+"""规范包一致性校验：token 表 ↔ 预览 CSS、组件页锚点、WCAG 对比度、违禁样式、JSON 有效、引用完整。"""
 import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -34,7 +34,7 @@ COMPONENT_NAMES = ["Button", "Link", "Input", "Textarea", "Select", "Checkbox / 
                    "Anchor", "Segmented", "InputNumber", "Slider", "DatePicker", "Popover",
                    "Popconfirm", "Cascader / TreeSelect", "AutoComplete", "Transfer", "Tree", "Rate",
                    "Calendar", "Timeline", "Statistic", "Carousel", "Image", "Form",
-                   "Layout / Grid / Space"]
+                   "Layout / Grid / Space", "BackTop", "FloatButton / FAB", "Banner"]
 
 def parse_style_colors(md_text):
     light, dark, seen = {}, {}, False
@@ -109,8 +109,8 @@ for style in sorted((ROOT / "styles").iterdir()):
         html = comp.read_text()
         links = set(re.findall(r'class="side-link"[^>]*href="#([\w-]+)"', html))
         ids = set(re.findall(r'<section class="(?:comp|spec)" id="([\w-]+)"', html))
-        if len(links) != 55: errors.append(f"[{name}] 侧栏链接 {len(links)} != 55")
-        if len(ids) != 55: errors.append(f"[{name}] 组件小节 {len(ids)} != 55")
+        if len(links) != 58: errors.append(f"[{name}] 侧栏链接 {len(links)} != 55")
+        if len(ids) != 58: errors.append(f"[{name}] 组件小节 {len(ids)} != 55")
         if links != ids:
             errors.append(f"[{name}] 锚点不匹配: 缺链接 {ids-links}, 缺小节 {links-ids}")
 

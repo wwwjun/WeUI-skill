@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS · 页面模板</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("axis-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
+<link rel="stylesheet" href="theme.css?v=5">
+<style>
+.tpl { display: flex; flex-direction: column; gap: var(--space-md); }
+.tpl-page { border: var(--border-thin) solid var(--color-border); background: var(--color-surface); }
+.tpl-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-bottom: var(--border-thin) solid var(--color-border); }
+.tpl-bar b { font-size: var(--text-sm); }
+.tpl-toolbar { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; padding: var(--space-sm) var(--space-md); border-bottom: var(--border-thin) solid var(--color-border); }
+.tpl-toolbar .input { width: 220px; }
+.tpl-toolbar .tags { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.tpl-cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 220px; }
+.tpl-side { border-right: var(--border-thin) solid var(--color-border); padding: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-2xs); }
+.tpl-side span { font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); padding: 6px 8px; }
+.tpl-side span.on { background: var(--color-surface-muted); color: var(--color-text); border-left: 2px solid var(--color-border-strong); }
+.tpl-main { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+.tpl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.tpl-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.tpl-field { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-sm); align-items: center; max-width: 480px; }
+.tpl-field .label { text-align: right; }
+.tpl-actions { display: flex; gap: var(--space-sm); justify-content: flex-end; margin-top: var(--space-sm); }
+.tpl-empty { display: flex; align-items: center; justify-content: center; padding: var(--space-xl) var(--space-md); }
+@media (max-width: 768px) { .tpl-cols { grid-template-columns: 1fr; } .tpl-side { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: var(--border-thin) solid var(--color-border); } .tpl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tpl-field { grid-template-columns: 1fr; } .tpl-field .label { text-align: left; } }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Axis</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="components.html">组件</a>
+        <a href="templates.html" aria-current="page">模板</a>
+        <a href="showcase.html">作品</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn theme-toggle" type="button" data-theme-toggle aria-pressed="false"><span class="ico-sun"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.2 3.2l1.2 1.2M11.6 11.6l1.2 1.2M12.8 3.2l-1.2 1.2M4.4 11.6l-1.2 1.2"/></svg></span><span class="ico-moon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z"></path></svg></span></button>
+        <a class="btn" href="form.html">登录</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--space-lg); padding-bottom: var(--space-2xl); display: flex; flex-direction: column; gap: var(--space-xl);">
+    <div class="section-head">
+      <h1 style="font-size: var(--text-lg);">页面模板</h1>
+      <span class="note">五个高频页面的结构基准，AI 组装页面从这里开始</span>
+    </div>
+
+    <section class="tpl">
+      <h2 style="font-size: var(--text-md);">01 · 仪表盘</h2>
+      <div class="tpl-page">
+        <div class="tpl-bar"><b>概览</b><span class="note">最近 30 天</span></div>
+        <div class="tpl-main">
+          <div class="tpl-stats">
+            <div class="stat"><span class="stat-label">总收入</span><span class="stat-value">128,400<small>元</small></span><span class="stat-trend">上升 12.4%（环比）</span></div>
+            <div class="stat"><span class="stat-label">订单</span><span class="stat-value">1,024<small>单</small></span><span class="stat-trend">上升 4.2%（环比）</span></div>
+            <div class="stat"><span class="stat-label">退款</span><span class="stat-value">36<small>单</small></span><span class="stat-trend">下降 1.8%（环比）</span></div>
+            <div class="stat"><span class="stat-label">转化率</span><span class="stat-value">3.2<small>%</small></span><span class="stat-trend">持平（环比）</span></div>
+          </div>
+          <div class="chart-box" style="height: 120px; border: var(--border-thin) solid var(--color-border); display:flex; align-items:flex-end; gap:8px; padding: var(--space-md);">
+            <span style="flex:1; height:60%; background: var(--color-action);" aria-hidden="true"></span><span style="flex:1; height:80%; background: var(--color-action);" aria-hidden="true"></span><span style="flex:1; height:40%; background: var(--color-action);" aria-hidden="true"></span><span style="flex:1; height:90%; background: var(--color-action);" aria-hidden="true"></span><span style="flex:1; height:55%; background: var(--color-action);" aria-hidden="true"></span><span style="flex:1; height:70%; background: var(--color-action);" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tpl">
+      <h2 style="font-size: var(--text-md);">02 · 列表页</h2>
+      <div class="tpl-page">
+        <div class="tpl-bar"><b>项目管理</b><button class="btn btn-sm btn-primary">新建项目</button></div>
+        <div class="tpl-toolbar">
+          <input class="input input-sm" style="width: 220px;" placeholder="搜索项目" aria-label="搜索项目">
+          <div class="tags">
+            <button class="tag checkable tag-checked" type="button" aria-pressed="true">全部 <b class="tag-num">24</b></button>
+            <button class="tag checkable" type="button" aria-pressed="false">进行中 <b class="tag-num">8</b></button>
+            <button class="tag checkable" type="button" aria-pressed="false">已完成 <b class="tag-num">16</b></button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th scope="col">项目</th><th scope="col">负责人</th><th scope="col" aria-sort="descending" style="text-align:right;">进度</th></tr></thead>
+          <tbody>
+            <tr><td>官网改版</td><td>林一</td><td class="mono" style="text-align:right;">82%</td></tr>
+            <tr><td>移动端适配</td><td>陈九</td><td class="mono" style="text-align:right;">54%</td></tr>
+            <tr><td>组件库迁移</td><td>周七</td><td class="mono" style="text-align:right;">31%</td></tr>
+          </tbody>
+        </table>
+        <nav class="pagination" aria-label="分页" style="padding: var(--space-sm) var(--space-md);"><span class="p-info">共 24 条</span><span class="divider-v" aria-hidden="true"></span><button type="button" aria-label="上一页">‹</button><button type="button" aria-current="page">1</button><button type="button">2</button><button type="button" aria-label="下一页">›</button></nav>
+      </div>
+    </section>
+
+    <section class="tpl">
+      <h2 style="font-size: var(--text-md);">03 · 详情页</h2>
+      <div class="tpl-page">
+        <div class="tpl-bar"><b>官网改版</b><span class="tags"><button class="tag">进行中</button><button class="tag tag-muted">高优先</button></span></div>
+        <div class="tpl-main">
+          <dl class="descriptions bordered" style="max-width: 520px;" aria-label="项目信息">
+            <div><dt>负责人</dt><dd>林一</dd></div>
+            <div><dt>起止</dt><dd class="mono">2026-11-02 ~ 2027-01-15</dd></div>
+            <div><dt>关联</dt><dd><a class="link" href="#0">需求文档</a> · <a class="link" href="#0">设计稿</a></dd></div>
+          </dl>
+          <ol class="timeline" aria-label="项目进展">
+            <li class="is-done"><time datetime="2026-11-02">11-02</time><p>启动评审通过</p></li>
+            <li class="is-current" aria-current="step"><time datetime="2026-12-18">12-18</time><p>视觉设计进行中</p></li>
+            <li><time datetime="2027-01-10">01-10</time><p>开发联调</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="tpl">
+      <h2 style="font-size: var(--text-md);">04 · 设置页</h2>
+      <div class="tpl-page">
+        <div class="tpl-bar"><b>设置</b></div>
+        <div class="tpl-cols">
+          <div class="tpl-side" role="tablist" aria-label="设置分组">
+            <span class="on">账户</span><span>通知</span><span>安全</span><span>团队</span>
+          </div>
+          <div class="tpl-main" style="max-width: 520px;">
+            <label class="field"><span class="label">昵称</span><input class="input" value="林一"></label>
+            <label class="field"><span class="label">邮箱</span><input class="input" value="lin@example.com" readonly></label>
+            <div class="tpl-actions"><button class="btn">取消</button><button class="btn btn-primary">保存</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tpl">
+      <h2 style="font-size: var(--text-md);">05 · 空态页</h2>
+      <div class="tpl-page">
+        <div class="tpl-bar"><b>我的项目</b></div>
+        <div class="tpl-empty">
+          <div class="empty">
+            <div class="mark-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32"></rect><path d="M16 18h16M16 24h16M16 30h10"></path></svg></div>
+            <h3>还没有项目</h3>
+            <p class="hint">创建第一个项目，开始跟踪进度与协作。</p>
+            <button class="btn btn-primary btn-sm">新建项目</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Axis Design · 页面模板 · tokens v1</div>
+  </footer>
+
+  <script src="theme.js?v=5" defer></script>
+</body>
+</html>

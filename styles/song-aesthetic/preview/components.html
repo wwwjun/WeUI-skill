@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>山月 · 组件</title>
 <script>(function(){var t=null;try{t=localStorage.getItem("shanyue-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;}());</script>
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=5">
 <style>
   .modal-demo {
     display: flex;
@@ -27,6 +27,7 @@
       <nav class="nav-links" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="components.html" aria-current="page">组件</a>
+        <a href="templates.html">模板</a>
         <a href="showcase.html">作品</a>
       </nav>
       <div class="nav-tools">
@@ -80,6 +81,7 @@
         <a class="side-link" href="#skeleton">Skeleton</a>
         <a class="side-link" href="#result">Result</a>
         <a class="side-link" href="#notification">Notification</a>
+        <a class="side-link" href="#banner">Banner</a>
       </details>
       <details class="side-group" open>
         <summary class="side-title">导航</summary>
@@ -91,6 +93,8 @@
         <a class="side-link" href="#menu">Menu</a>
         <a class="side-link" href="#dropdown">Dropdown</a>
         <a class="side-link" href="#anchor">Anchor</a>
+        <a class="side-link" href="#backtop">BackTop</a>
+        <a class="side-link" href="#floatbutton">FloatButton</a>
       </details>
       <details class="side-group" open>
         <summary class="side-title">选择器</summary>
@@ -758,6 +762,41 @@
         </div>
       </div>
     </section>
+    <section class="spec" id="banner">
+      <div class="spec-head">
+        <h2>Banner</h2>
+        <span class="note">页面级横幅 · 多条合并</span>
+      </div>
+      <div class="banner" role="status">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 5v4M8 10.8v.4"/></svg>
+        <div class="b-body"><b>系统维护通知</b><span>12 月 20 日 02:00–04:00 服务暂停，请提前保存工作。</span></div>
+        <button class="btn btn-sm">查看详情</button>
+        <button class="b-close" type="button" aria-label="关闭公告">×</button>
+      </div>
+      <div class="banner is-danger" role="alert">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 5v4M8 10.8v.4"/></svg>
+        <div class="b-body"><b>同步失败</b><span>云端连接异常，最近更改尚未上传。</span></div>
+        <button class="btn btn-sm">重试</button>
+        <button class="b-close" type="button" aria-label="关闭">×</button>
+      </div>
+    </section>
+    <section class="spec" id="backtop">
+      <div class="spec-head">
+        <h2>BackTop</h2>
+        <span class="note">滚动 > 400px 出现 · 透明度进出</span>
+      </div>
+      <div class="demo"><button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12V4M4.4 7.6 8 4l3.6 3.6"/></svg></button></div>
+    </section>
+    <section class="spec" id="floatbutton">
+      <div class="spec-head">
+        <h2>FloatButton</h2>
+        <span class="note">固定角落主操作 · 同屏一组一个</span>
+      </div>
+      <div class="demo">
+        <button class="fab" type="button" aria-label="新建"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg></button>
+        <button class="fab has-badge" type="button" aria-label="消息，2 条未读"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 1 2.6 4.5L3 13l.5-2.2A5.2 5.2 0 0 1 2.8 8Z"/></svg><i class="fab-count" aria-hidden="true">2</i></button>
+      </div>
+    </section>
 
     <!-- 导航 -->
     <section class="spec" id="tabs">
@@ -1244,7 +1283,7 @@
     <div class="container">山月 · 宋代美学风格包 · 组件契约 v1</div>
   </footer>
 
-  <script src="theme.js?v=4" defer></script>
+  <script src="theme.js?v=5" defer></script>
   <script>
     const partCheck = document.getElementById("chk-part");
 // 可勾选标签：点击切换选中态

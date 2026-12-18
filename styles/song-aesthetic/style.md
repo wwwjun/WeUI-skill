@@ -1,11 +1,11 @@
 # 宋代美学 Song Aesthetic
 
-> 版本 1.2 · 2026-12-15
-> 变更记录：1.2 — 无障碍修正：浅色 warning 加深至 #8A5E20（4.5:1 达标）、border-strong 浅 #8F8471 / 深 #807868（≥3:1）；1.1 — 单文件化、首页改为规范介绍、55 组件补全与侧栏导航、AntD 对齐（21 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
+> 版本 1.3 · 2026-12-18
+> 变更记录：1.3 — 新增 BackTop / FloatButton / Banner 三组件（55→58）、Table 高级能力契约（固定列 / 树数据 / 虚拟滚动 / 列设置持久化）；1.2 — 无障碍修正：浅色 warning 加深至 #8A5E20（4.5:1 达标）、border-strong 浅 #8F8471 / 深 #807868（≥3:1）；1.1 — 单文件化、首页改为规范介绍、55 组件补全与侧栏导航、AntD 对齐（21 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
 
 克制、留白、釉色与墨色。米白底、墨色字、青瓷绿作唯一点缀；标题宋体、正文黑体；层级靠留白与 1px 细线，阴影近乎不可见。适配品牌站、文化内容、阅读与营销长页；不适合高密度后台与强警示操作台。
 
-本文件自包含：token、规则、55 类组件取值全在内，读完即可生成页面。
+本文件自包含：token、规则、58 类组件取值全在内，读完即可生成页面。
 
 ## Token
 
@@ -103,7 +103,7 @@
 | Tabs | 文字页签 + 1px 底线（action），未选 `text-muted`，间距 32；禁用 0.5、不可点、无底线；切换只做底线位移 220ms |
 | Breadcrumb | 12px；当前页 `aria-current` 不可点；超 4 级用「…」展开按钮折叠中间层级 |
 | Pagination | 文字页码 + 1px 下划线标当前；组成：总数（`共 168 条`）→ 16px 竖线 → 页码组 → 竖线 → 每页条数 → 竖线 → 跳转（48px 等宽输入）；>7 页折叠 |
-| Table | 表头 12px 大写 `text-muted`，行高 64 / 48；数字右对齐等宽；无斑马纹与竖线，悬停 `surface-muted`；可排序列为文字按钮 + 双箭头，`th[aria-sort]` 转 action；空态保留表头 |
+| Table | 表头 12px 大写 `text-muted`，行高 64 / 48；数字右对齐等宽；无斑马纹与竖线，悬停 `surface-muted`；可排序列为文字按钮 + 双箭头，`th[aria-sort]` 转 action；空态保留表头；固定列 sticky + `border-strong` 分隔 + 渐隐遮罩；树数据缩进 24/层 + `aria-expanded`；行数 > 100 虚拟滚动；列设置持久化；空态保留表头 |
 | List | 行内边距 20 + 1px 分隔；主信息超长省略；行内操作 12px 下划线按钮 ≤2 个，危险项 danger，间距 12 |
 | Accordion | `details/summary` 或 `aria-expanded`，标题行高 48，1px 分隔 |
 | Steps | 序号宋体 14，节点 20px 细边圆；完成段 action；当前 `aria-current="step"`；错误步节点与文字转 danger（空心）；>4 步转纵向 |
@@ -138,7 +138,9 @@
 | Image | 固定比例容器防抖动；失败 = 同比例 1px 虚线框 + 「加载失败 · 点击重试」；必须 alt |
 | Calendar | 月视图 7 列；今天描边、选中 action 填充、事件点 4px；键盘切换日期 |
 | Typography | 六档字号；标题宋体 300–500、正文 300；行宽 45–75 字符；行内 `code` = 等宽 12px + 1px 边 + `surface-muted` 底；标记文字 = action 色 + 1px 底线；复制按钮 12px 悬停转 action |
-
+| BackTop | 40px 方框按钮 + 上箭头，滚动 > 400px 出现；固定右下 24；透明度进出；`aria-label="回到顶部"`；reduced-motion 直接跳顶 |
+| FloatButton / FAB | 48px `action` 底反色图标方按钮，固定右下（BackTop 上方 56）；同屏一组一个主操作；五态同 Button；移动端避让手势条 |
+| Banner | 页面顶部全宽：16px 状态图标 + 文案 + 操作，内边距 12×20，1px 下边线；四类状态色图标；可关闭（偏好持久化）；`role=status`；多条合并为一条 |
 ## 验收
 
 - [ ] 无渐变；阴影仅浮层且不超过 2 档
@@ -150,4 +152,4 @@
 
 ## 预览
 
-`preview/index.html`（规范首页）· `components.html`（55 组件 + 侧栏）· `showcase.html`（作品）· `list.html` · `form.html`。深浅由页面右上按钮切换，选择存 `localStorage`；`theme.css` + `theme.js`。
+`preview/index.html`（规范首页）· `components.html`（58 组件 + 侧栏）· `templates.html`（页面模板）· `showcase.html`（作品）· `list.html` · `form.html`。深浅由页面右上按钮切换，选择存 `localStorage`；`theme.css` + `theme.js`。

@@ -49,6 +49,19 @@ token 名称在所有平台保持一致（`color.bg`、`size.control-md`、`spac
 | `motion.*` | `tween(durationMillis)`；尊重系统「移除动画」 |
 | 深色 | `isSystemInDarkTheme()` 切换同一套语义名 |
 
+## 触觉与声音反馈（移动端）
+
+| 交互 | iOS（UIImpactFeedbackGenerator） | Android（HapticFeedback） |
+|---|---|---|
+| 选择/切换成功 | light impact | LongPressPress（轻） |
+| 关键操作确认（提交、保存） | medium impact | VirtualKey |
+| 警告与错误 | notification(.warning) | Reject |
+| 成功提示 | notification(.success) | Confirm |
+| 拖拽抓起/放下 | rigid impact | SegmentTick |
+
+- 触觉只作为第二信号，不替代视觉状态；reduced-motion 与触觉偏好关闭时静默。
+- 默认关闭声音反馈；开启时只用于关键确认，音量跟随系统。
+
 ## 跨端一致性验收
 
 - 同一页面在两端逐 token 对比：色值、字号、间距、圆角、控件高度必须一致。

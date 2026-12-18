@@ -1,11 +1,11 @@
 # 极简主义 Minimal
 
-> 版本 1.1 · 2026-12-15
-> 变更记录：1.1 — 单文件化、AntD 对齐（29 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
+> 版本 1.2 · 2026-12-18
+> 变更记录：1.2 — 新增 BackTop / FloatButton / Banner 三组件（55→58）、Table 高级能力契约（固定列 / 树数据 / 虚拟滚动 / 列设置持久化）；1.1 — 单文件化、AntD 对齐（29 组件补充变体）、Tag 总数/hover/禁用、Switch 文字变体、主题开关滑钮内图标；1.0 — 初版。
 
 结构即装饰。黑白灰 + 单一状态色，靠网格、对齐、字号字重建立层级；0 圆角、无阴影、无渐变。适配工具类产品、编辑器、作品集、长期高频界面；不适合氛围型营销页与儿童产品。
 
-本文件自包含：token、规则、55 类组件取值全在内，读完即可生成页面。
+本文件自包含：token、规则、58 类组件取值全在内，读完即可生成页面。
 
 ## Token
 
@@ -85,7 +85,7 @@
 | Tabs | 文字页签 + 1px 底线，间距 32；选中 `text`，未选 `text-muted`；禁用 0.5 且无底线；切换只做底线位移 220ms |
 | Breadcrumb | 12px，`text-muted`；当前页 `aria-current` 且不可点；超 4 级以「…」按钮折叠中间层级 |
 | Pagination | 文字页码 + 1px 下划线标当前；组成：总数 → 16px 竖线 → 页码 → 竖线 → 每页条数 → 竖线 → 48px 等宽跳转框；>7 页折叠 |
-| Table | 表头 12px 大写 `text-muted`，行高 64 / 48；数字右对齐等宽；无斑马纹与竖线，悬停 `surface-muted`；可排序列为文字按钮 + 8×12 双箭头，`th[aria-sort]` 转 `text` |
+| Table | 表头 12px 大写 `text-muted`，行高 64 / 48；数字右对齐等宽；无斑马纹与竖线，悬停 `surface-muted`；可排序列为文字按钮 + 8×12 双箭头，`th[aria-sort]` 转 `text`；固定列 sticky + `border-strong` 分隔 + 渐隐遮罩；树数据缩进 24/层 + `aria-expanded`；行数 > 100 虚拟滚动；列设置持久化 |
 | List | 行内边距 20，1px 分隔；右侧最多 2 个 12px 文字操作，危险项 `danger`，间距 12 |
 | Accordion | `details/summary` 或 `aria-expanded`；标题行高 48，1px 分隔；展开只变内容可见性 |
 | Steps | 序号 12px，节点 20px 方角；完成段 `action`；当前 `aria-current="step"`；错误步节点与文字转 `danger`；>4 步转纵向 |
@@ -120,7 +120,9 @@
 | Image | 固定比例容器防抖动；失败为同比例 1px 虚线框 + 「加载失败 · 点击重试」；提供 alt |
 | Calendar | 月视图 7 列；今天描边、选中黑底填充、事件点 4px；键盘可切换日期 |
 | Typography | 六档字号；标题 500–600、正文 400；行宽 45–75 字符；行内 `code` = 等宽 12px + 1px 边 + `surface-muted` 底；标记文字用 1px 底线；复制按钮 12px 悬停转 `text` |
-
+| BackTop | 40px 方框按钮 + 上箭头，滚动 > 400px 出现；固定右下 24；透明度进出；`aria-label="回到顶部"`；reduced-motion 直接跳顶 |
+| FloatButton / FAB | 48px 黑底白图标方按钮，固定右下（BackTop 上方 56）；同屏一组一个主操作；五态同 Button；移动端避让手势条 |
+| Banner | 页面顶部全宽：16px 状态图标 + 文案 + 操作，内边距 12×20，1px 下边线；四类状态色图标；可关闭（偏好持久化）；`role=status`；多条合并为一条 |
 ## 验收
 
 - [ ] 无阴影、无渐变、无非零圆角（头像 / 圆点 / 单选除外）
@@ -132,4 +134,4 @@
 
 ## 预览
 
-`preview/index.html`（规范首页）· `components.html`（55 组件 + 侧栏）· `showcase.html`（作品）· `list.html` · `form.html` · `article.html`。深浅由页面右上按钮切换，选择存 `localStorage`；`theme.css` + `theme.js`。
+`preview/index.html`（规范首页）· `components.html`（58 组件 + 侧栏）· `templates.html`（页面模板）· `showcase.html`（作品）· `list.html` · `form.html` · `article.html`。深浅由页面右上按钮切换，选择存 `localStorage`；`theme.css` + `theme.js`。
