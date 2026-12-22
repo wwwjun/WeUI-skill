@@ -38,7 +38,7 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 | 从零搭组件库 | `style.md` + `components.md` 全文 + `implementation.md` | `a11y-checklist.json` 验收 |
 | 跨端（iOS/Android）实现 | `style.md` + `platform-mapping.md` | `components.md` 平台差异备忘 |
 | 深色模式接入 | `style.md` Token 表 | foundations 深色模式 |
-| 校验产出 | `scripts/verify.py` | `a11y-checklist.json` |
+| 校验产出 | `scripts/verify.mjs`（`node scripts/verify.mjs`，零依赖 Node ≥ 18） | `a11y-checklist.json` |
 
 ## 不可让位的底线
 
@@ -62,12 +62,12 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 - [ ] `preview/components.html`：左侧折叠分组 58 链接 ↔ 58 个 `<section id>` 一一对应
 - [ ] `preview/templates.html`：五个页面模板（仪表盘/列表/详情/设置/空态）
 - [ ] `preview/showcase.html` + 统一导航（含模板） + 主题开关（Switch 形态、滑钮内图标）
-- [ ] 运行 `python3 scripts/verify.py` 零错误
+- [ ] 运行 `node scripts/verify.mjs` 零错误
 - [ ] 浏览器抽测：深浅切换、320/768/1280 无横向溢出、控制台无错
 - [ ] 更新本文件目录表与「现有风格」行
 
 ## 组件增废流程
 
-- **新增组件**：先确认 `references/components.md` 无既有组件可覆盖 → 提案（结构/状态/键盘三条底线）→ 共享契约加行 → 各风格 style.md 加取值行 → 两包预览页加节与侧栏 → `verify.py` 通过。
+- **新增组件**：先确认 `references/components.md` 无既有组件可覆盖 → 提案（结构/状态/键盘三条底线）→ 共享契约加行 → 各风格 style.md 加取值行 → 两包预览页加节与侧栏 → `verify.mjs` 通过。
 - **废弃组件**：契约行与取值行标记 `（deprecated → 用 Xxx）`；预览节保留并标注；两个版本周期后再移除。
 - **修改契约**：共享契约只改底线与结构；数值改动落在各风格 style.md；变更写入该风格变更记录。

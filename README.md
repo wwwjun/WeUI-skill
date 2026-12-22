@@ -10,14 +10,15 @@
 - **平台中立**：规范只写可判定的规则与数值，Web / iOS / Android / React / Vue 均可实现。 token 到各端的映射见 [`references/platform-mapping.md`](references/platform-mapping.md)。
 - **单文件自包含**：每个风格包只有一个入口文件 `styles/<风格>/style.md`，token（浅/深）、规则、尺寸阶梯、58 类组件取值全在内——AI 读完这一个文件即可生成页面，省 token、不易漏读。
 - **换风格只换数值**：两套风格共用同一组语义 token 名称与组件契约，切换风格不新增 token、不放宽结构与无障碍底线。
-- **机器可验收**：`scripts/verify.py` 自动校验 token 一致性、WCAG 对比度、组件齐全度；`references/a11y-checklist.json` 提供逐项断言清单。
+- **机器可验收**：`scripts/verify.mjs` 自动校验 token 一致性、WCAG 对比度、组件齐全度；`references/a11y-checklist.json` 提供逐项断言清单。
 
 ## 目录结构
 
 ```
 UI-skill/
-├── SKILL.md                        # Skill 入口：目录、使用方式、任务→必读路由、底线
-├── README.md                       # 本文件
+├── SKILL.md                        # Skill 入口（Claude Code / Trae 原生识别）
+├── AGENTS.md                       # Codex / Cursor / WorkBuddy 等的兼容入口
+├── package.json + bin/ui-skill.mjs # npm 包与 CLI（npx ui-skill）
 ├── styles/
 │   ├── minimal/                    # 极简主义 Minimal（黑白灰 + 单一状态色，0 圆角无阴影）
 │   │   ├── style.md                # ★ 唯一入口，自包含
@@ -33,17 +34,27 @@ UI-skill/
 │   ├── platform-mapping.md         # token → Web / iOS / Android / Tailwind 映射 + 移动触觉反馈
 │   └── a11y-checklist.json         # 机器可读验收断言清单
 ├── tokens/design-tokens.json       # 中性基准值（W3C Design Tokens 格式），仅供构建导出
-└── scripts/verify.py               # 全量校验脚本
+└── scripts/verify.mjs              # 全量校验脚本（Node ≥ 18，零依赖）
 ```
 
 ## 快速开始
 
-### 方式一：作为 Agent Skill 使用（推荐）
+### 方式一：npx 一键安装（推荐）
 
-本仓库遵循 Agent Skill 约定（根目录含 `SKILL.md`）。把它安装到你的 AI 编程工具即可被自动发现：
+```bash
+npx ui-skill init --tool claude            # 装到当前项目 .claude/skills/
+npx ui-skill init --tool claude --global   # 装到用户全局
+```
 
-- **Trae**：克隆到技能目录，或在设置中添加本仓库为技能。
-- **Claude Code / 其他支持 SKILL.md 的工具**：将仓库放入对应的 skills 目录（如 `~/.claude/skills/ui-design-system`）。
+支持 `--tool claude | trae | codex | cursor | workbuddy | generic`：
+
+| 工具 | 安装位置 | 说明 |
+|---|---|---|
+| Claude Code | `.claude/skills/ui-design-system/` | 原生识别 SKILL.md |
+| Trae | `.trae/skills/ui-design-system/` | 原生识别 SKILL.md |
+| Codex | `.agents/skills/` + 项目根 `AGENTS.md` 注入指引 | 读 AGENTS.md 约定 |
+| Cursor | `.cursor/skills/` + `.cursor/rules/ui-design-system.mdc` | 规则文件 + 技能 |
+| WorkBuddy / 通用 | `.agents/skills/` + `AGENTS.md` 注入指引 | |
 
 安装后，直接用自然语言下任务即可，例如：
 
@@ -57,7 +68,15 @@ UI-skill/
 
 AI 会按 `SKILL.md` 中的「任务 → 必读路由」自动只读需要的文件。
 
-### 方式二：不装 Skill，直接用
+### 方式二：手动安装 Skill
+
+本仓库遵循 Agent Skill 约定（根目录含 `SKILL.md`），也可以直接克隆放进对应目录：
+
+- **Claude Code**：`~/.claude/skills/ui-design-system/`（全局）或项目 `.claude/skills/`。
+- **Trae**：技能目录，或项目 `.trae/skills/`。
+- **Codex / Cursor / WorkBuddy**：参考根目录 `AGENTS.md` 的使用指引。
+
+### 方式三：不装 Skill，直接用
 
 没有 Skill 机制的工具也没关系——把两份文件给 AI 即可：
 
@@ -97,7 +116,7 @@ cd styles/minimal/preview && python3 -m http.server 8000
 ## 校验
 
 ```bash
-python3 scripts/verify.py
+node scripts/verify.mjs        # 仓库内；或等价的 npx ui-skill verify
 # 校验各风格包：token 表 ↔ CSS 变量一致、WCAG 对比度（浅/深 8 组合×2 包）、
 # 58 组件行齐全、组件页锚点齐全、阴影规则合规
 # 输出：0 errors, 0 warnings 即通过
@@ -107,7 +126,7 @@ python3 scripts/verify.py
 
 ## 扩展
 
-- **新增风格**：复制 `styles/minimal/style.md`，只改数值与规则、不新增 token 名称，按 `SKILL.md` 中「新增风格 checklist」逐项完成后跑 `verify.py`。
+- **新增风格**：复制 `styles/minimal/style.md`，只改数值与规则、不新增 token 名称，按 `SKILL.md` 中「新增风格 checklist」逐项完成后跑 `node scripts/verify.mjs`。
 - **新增 / 废弃组件**：走 `SKILL.md` 中「组件增废流程」（先查契约是否已有组件可覆盖 → 提案三条底线 → 共享契约加行 → 各风格补取值 → 预览页补节）。
 
 ## Roadmap
@@ -122,4 +141,5 @@ python3 scripts/verify.py
 ## 相关文档
 
 - [`SKILL.md`](SKILL.md) —— Skill 视角的使用说明与任务路由
+- [`AGENTS.md`](AGENTS.md) —— Codex / Cursor / WorkBuddy 等工具的兼容入口
 - [`styles/minimal/style.md`](styles/minimal/style.md) / [`styles/song-aesthetic/style.md`](styles/song-aesthetic/style.md) —— 两套风格的唯一入口

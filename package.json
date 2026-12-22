@@ -1,0 +1,40 @@
+{
+  "name": "ui-skill",
+  "version": "1.0.0",
+  "description": "平台中立的 UI 设计规范技能包：58 类组件契约 × 2 套自包含风格包（极简 / 宋代美学），支持 Claude Code / Trae / Codex / Cursor 等 AI 工具，npx 一键安装。",
+  "type": "module",
+  "bin": {
+    "ui-skill": "bin/ui-skill.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "styles/",
+    "references/",
+    "tokens/",
+    "SKILL.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "scripts": {
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ui",
+    "design-system",
+    "design-tokens",
+    "skill",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "trae",
+    "cursor",
+    "ai",
+    "components",
+    "wcag"
+  ],
+  "license": "UNLICENSED"
+}
