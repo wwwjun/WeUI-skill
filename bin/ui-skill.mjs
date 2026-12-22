@@ -26,7 +26,7 @@ const HELP = `ui-skill v${JSON.parse(readFileSync(join(pkgRoot, "package.json"),
       trae     → .trae/skills/${SKILL}/（原生 SKILL.md）
       codex    → .agents/skills/${SKILL}/ 并在项目根 AGENTS.md 注入指引
       cursor   → .cursor/skills/${SKILL}/ 并生成 .cursor/rules/ui-design-system.mdc
-      workbuddy / generic → .agents/skills/${SKILL}/ 并注入 AGENTS.md
+      workbuddy → --global 装到 ~/.workbuddy/skills/（原生 SKILL.md）；否则 .agents/skills/ + AGENTS.md 注入
   ui-skill verify [dir]
       校验目标目录（或已安装位置）下 styles/* 的规范一致性，0 errors 才算通过。
   ui-skill list [dir]
@@ -91,6 +91,9 @@ function install(args) {
     case "codex": base = join(projectRoot, ".agents", "skills"); agents = true; break;
     case "cursor": base = join(projectRoot, ".cursor", "skills"); cursorRule = true; break;
     case "workbuddy":
+      base = args.global ? join(homedir(), ".workbuddy", "skills") : join(projectRoot, ".agents", "skills");
+      agents = !args.global;
+      break;
     case "generic": base = join(projectRoot, ".agents", "skills"); agents = true; break;
     default:
       console.error(`未知工具 "${t}"。支持：claude | trae | codex | cursor | workbuddy | generic`);

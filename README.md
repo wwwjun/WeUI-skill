@@ -54,7 +54,7 @@ npx ui-skill init --tool claude --global   # 装到用户全局
 | Trae | `.trae/skills/ui-design-system/` | 原生识别 SKILL.md |
 | Codex | `.agents/skills/` + 项目根 `AGENTS.md` 注入指引 | 读 AGENTS.md 约定 |
 | Cursor | `.cursor/skills/` + `.cursor/rules/ui-design-system.mdc` | 规则文件 + 技能 |
-| WorkBuddy / 通用 | `.agents/skills/` + `AGENTS.md` 注入指引 | |
+| WorkBuddy / 通用 | `--global` 装到 `~/.workbuddy/skills/`（原生 SKILL.md）；项目级装到 `.agents/skills/` + `AGENTS.md` 注入指引 | |
 
 安装后，直接用自然语言下任务即可，例如：
 
