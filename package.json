@@ -1,10 +1,10 @@
 {
-  "name": "ui-skill",
+  "name": "weui-skill",
   "version": "1.0.0",
-  "description": "平台中立的 UI 设计规范技能包：58 类组件契约 × 2 套自包含风格包（极简 / 宋代美学），支持 Claude Code / Trae / Codex / Cursor 等 AI 工具，npx 一键安装。",
+  "description": "WeUI-skill：平台中立的 UI 设计规范技能包：58 类组件契约 × 2 套自包含风格包（极简 / 宋代美学），支持 Claude Code / Trae / Codex / Cursor / WorkBuddy 等 AI 工具，npx 一键安装。",
   "type": "module",
   "bin": {
-    "ui-skill": "bin/ui-skill.mjs"
+    "weui-skill": "bin/weui-skill.mjs"
   },
   "files": [
     "bin/",

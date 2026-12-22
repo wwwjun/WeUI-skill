@@ -1,4 +1,4 @@
-# UI-skill · 平台中立的 UI 设计规范
+# WeUI-skill · 平台中立的 UI 设计规范
 
 > **58 类组件契约 × 2 套自包含风格包 × 机器可读验收清单**。
 > 为「让 AI 生成规范、可落地、无障碍达标的界面」而设计，不绑定任何技术框架。
@@ -15,10 +15,10 @@
 ## 目录结构
 
 ```
-UI-skill/
+WeUI-skill/
 ├── SKILL.md                        # Skill 入口（Claude Code / Trae 原生识别）
 ├── AGENTS.md                       # Codex / Cursor / WorkBuddy 等的兼容入口
-├── package.json + bin/ui-skill.mjs # npm 包与 CLI（npx ui-skill）
+├── package.json + bin/weui-skill.mjs # npm 包与 CLI（npx weui-skill）
 ├── styles/
 │   ├── minimal/                    # 极简主义 Minimal（黑白灰 + 单一状态色，0 圆角无阴影）
 │   │   ├── style.md                # ★ 唯一入口，自包含
@@ -42,18 +42,18 @@ UI-skill/
 ### 方式一：npx 一键安装（推荐）
 
 ```bash
-npx ui-skill init --tool claude            # 装到当前项目 .claude/skills/
-npx ui-skill init --tool claude --global   # 装到用户全局
+npx weui-skill init --tool claude            # 装到当前项目 .claude/skills/
+npx weui-skill init --tool claude --global   # 装到用户全局
 ```
 
 支持 `--tool claude | trae | codex | cursor | workbuddy | generic`：
 
 | 工具 | 安装位置 | 说明 |
 |---|---|---|
-| Claude Code | `.claude/skills/ui-design-system/` | 原生识别 SKILL.md |
-| Trae | `.trae/skills/ui-design-system/` | 原生识别 SKILL.md |
+| Claude Code | `.claude/skills/weui-skill/` | 原生识别 SKILL.md |
+| Trae | `.trae/skills/weui-skill/` | 原生识别 SKILL.md |
 | Codex | `.agents/skills/` + 项目根 `AGENTS.md` 注入指引 | 读 AGENTS.md 约定 |
-| Cursor | `.cursor/skills/` + `.cursor/rules/ui-design-system.mdc` | 规则文件 + 技能 |
+| Cursor | `.cursor/skills/` + `.cursor/rules/weui-skill.mdc` | 规则文件 + 技能 |
 | WorkBuddy / 通用 | `--global` 装到 `~/.workbuddy/skills/`（原生 SKILL.md）；项目级装到 `.agents/skills/` + `AGENTS.md` 注入指引 | |
 
 安装后，直接用自然语言下任务即可，例如：
@@ -72,7 +72,7 @@ AI 会按 `SKILL.md` 中的「任务 → 必读路由」自动只读需要的文
 
 本仓库遵循 Agent Skill 约定（根目录含 `SKILL.md`），也可以直接克隆放进对应目录：
 
-- **Claude Code**：`~/.claude/skills/ui-design-system/`（全局）或项目 `.claude/skills/`。
+- **Claude Code**：`~/.claude/skills/weui-skill/`（全局）或项目 `.claude/skills/`。
 - **Trae**：技能目录，或项目 `.trae/skills/`。
 - **Codex / Cursor / WorkBuddy**：参考根目录 `AGENTS.md` 的使用指引。
 
@@ -116,7 +116,7 @@ cd styles/minimal/preview && python3 -m http.server 8000
 ## 校验
 
 ```bash
-node scripts/verify.mjs        # 仓库内；或等价的 npx ui-skill verify
+node scripts/verify.mjs        # 仓库内；或等价的 npx weui-skill verify
 # 校验各风格包：token 表 ↔ CSS 变量一致、WCAG 对比度（浅/深 8 组合×2 包）、
 # 58 组件行齐全、组件页锚点齐全、阴影规则合规
 # 输出：0 errors, 0 warnings 即通过

@@ -1,4 +1,4 @@
-# AGENTS.md · UI 设计规范技能包（ui-skill）
+# AGENTS.md · UI 设计规范技能包（weui-skill）
 
 本仓库是一个「UI 设计规范」技能包。根目录 `SKILL.md` 是标准 Skill 入口（Claude Code / Trae 原生识别）；读本文件的 Agent（Codex / Cursor / WorkBuddy 等）按以下同一套约定使用，两者内容一致。
 
@@ -25,7 +25,7 @@
 改动规范文件或产出组件库后运行（Node ≥ 18，零依赖）：
 
 ```bash
-node scripts/verify.mjs        # 或 npx ui-skill verify
+node scripts/verify.mjs        # 或 npx weui-skill verify
 ```
 
 必须 0 errors 才算通过。扩展方式（新增风格 / 组件增废）见 `SKILL.md`。

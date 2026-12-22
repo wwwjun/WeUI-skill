@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * ui-skill CLI
- *   ui-skill init --tool <claude|trae|codex|cursor|workbuddy|generic> [--global]
- *   ui-skill verify [dir]
- *   ui-skill list [dir]
+ * weui-skill CLI
+ *   weui-skill init --tool <claude|trae|codex|cursor|workbuddy|generic> [--global]
+ *   weui-skill verify [dir]
+ *   weui-skill list [dir]
  * 零依赖，Node >= 18。
  */
 import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -13,29 +13,29 @@ import { fileURLToPath } from "node:url";
 import { report } from "../scripts/verify.mjs";
 
 const pkgRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const SKILL = "ui-design-system";
+const SKILL = "weui-skill";
 const BUNDLE = ["SKILL.md", "styles", "references", "tokens", "scripts"];
-const MARK = "ui-design-system（UI 设计规范）";
+const MARK = "weui-skill（UI 设计规范）";
 
-const HELP = `ui-skill v${JSON.parse(readFileSync(join(pkgRoot, "package.json"), "utf8")).version}
+const HELP = `weui-skill v${JSON.parse(readFileSync(join(pkgRoot, "package.json"), "utf8")).version}
 
 用法：
-  ui-skill init --tool <claude|trae|codex|cursor|workbuddy|generic> [--global]
+  weui-skill init --tool <claude|trae|codex|cursor|workbuddy|generic> [--global]
       把本技能安装到对应 AI 工具的技能目录（默认当前项目，--global 装到用户全局）。
       claude   → .claude/skills/${SKILL}/（原生 SKILL.md）
       trae     → .trae/skills/${SKILL}/（原生 SKILL.md）
       codex    → .agents/skills/${SKILL}/ 并在项目根 AGENTS.md 注入指引
-      cursor   → .cursor/skills/${SKILL}/ 并生成 .cursor/rules/ui-design-system.mdc
+      cursor   → .cursor/skills/${SKILL}/ 并生成 .cursor/rules/weui-skill.mdc
       workbuddy → --global 装到 ~/.workbuddy/skills/（原生 SKILL.md）；否则 .agents/skills/ + AGENTS.md 注入
-  ui-skill verify [dir]
+  weui-skill verify [dir]
       校验目标目录（或已安装位置）下 styles/* 的规范一致性，0 errors 才算通过。
-  ui-skill list [dir]
+  weui-skill list [dir]
       列出可用风格包及其版本。
 
 示例：
-  npx ui-skill init --tool claude
-  npx ui-skill init --tool codex --global=false
-  npx ui-skill verify
+  npx weui-skill init --tool claude
+  npx weui-skill init --tool codex --global=false
+  npx weui-skill verify
 `;
 
 function parseArgs(argv) {
@@ -54,8 +54,8 @@ function parseArgs(argv) {
 function agentNote(skillDisplay) {
   return `## ${MARK}
 
-<!-- ui-skill 自动注入 -->
-生成页面 / 组件 / UI 前，先读 \`${skillDisplay}/SKILL.md\`，并按其中「任务 → 必读路由」按需取用文件；风格唯一入口为 \`${skillDisplay}/styles/<风格>/style.md\`。产出完成后运行 \`npx ui-skill verify\`（或 \`node ${skillDisplay}/scripts/verify.mjs\`），必须 0 errors。
+<!-- weui-skill 自动注入 -->
+生成页面 / 组件 / UI 前，先读 \`${skillDisplay}/SKILL.md\`，并按其中「任务 → 必读路由」按需取用文件；风格唯一入口为 \`${skillDisplay}/styles/<风格>/style.md\`。产出完成后运行 \`npx weui-skill verify\`（或 \`node ${skillDisplay}/scripts/verify.mjs\`），必须 0 errors。
 `;
 }
 
@@ -71,8 +71,8 @@ function upsertAgents(projectRoot, skillDisplay) {
 function writeCursorRule(projectRoot, skillDisplay) {
   const dir = join(projectRoot, ".cursor", "rules");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "ui-design-system.mdc"), `---
-description: UI 设计规范（ui-skill）：生成页面 / 组件前必读
+  writeFileSync(join(dir, "weui-skill.mdc"), `---
+description: UI 设计规范（weui-skill）：生成页面 / 组件前必读
 globs:
 alwaysApply: true
 ---
@@ -114,11 +114,11 @@ function install(args) {
 
   let notes = [];
   if (agents && !args.global && upsertAgents(projectRoot, skillDisplay)) notes.push("已在 AGENTS.md 注入使用指引");
-  if (cursorRule) { writeCursorRule(projectRoot, skillDisplay); notes.push("已生成 .cursor/rules/ui-design-system.mdc"); }
+  if (cursorRule) { writeCursorRule(projectRoot, skillDisplay); notes.push("已生成 .cursor/rules/weui-skill.mdc"); }
 
   console.log(`已安装 ${SKILL} → ${bundleDir}`);
   for (const n of notes) console.log(n);
-  console.log(`\n验证安装：npx ui-skill verify ${agents ? join(relative(projectRoot, bundleDir) || ".") : bundleDir}`);
+  console.log(`\n验证安装：npx weui-skill verify ${agents ? join(relative(projectRoot, bundleDir) || ".") : bundleDir}`);
 }
 
 function findStylesRoot(dir) {
@@ -138,7 +138,7 @@ function verify(args) {
     process.exit(1);
   }
   const root = found || pkgRoot;
-  if (!found) console.log("提示：当前目录未找到 styles/，已回退校验 ui-skill 内置风格包。\n");
+  if (!found) console.log("提示：当前目录未找到 styles/，已回退校验 weui-skill 内置风格包。\n");
   const bad = report(root);
   process.exit(bad ? 1 : 0);
 }
