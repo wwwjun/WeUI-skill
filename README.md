@@ -3,6 +3,8 @@
 > **58 类组件契约 × 2 套自包含风格包 × 机器可读验收清单**。
 > 为「让 AI 生成规范、可落地、无障碍达标的界面」而设计，不绑定任何技术框架。
 
+**在线预览站**：<https://wwwjun.github.io/WeUI-skill/>（极简 `/minimal/` · 宋代美学 `/song-aesthetic/`）
+
 ## 这是什么
 
 一套可以直接投喂给 AI 的 UI 设计规范。它的特点是：
@@ -85,6 +87,8 @@ AI 会按 `SKILL.md` 中的「任务 → 必读路由」自动只读需要的文
 
 ### 人类浏览：预览站
 
+线上已部署：**<https://wwwjun.github.io/WeUI-skill/>**（推送 main 自动更新）。本地起服预览：
+
 每个风格包带一个零依赖的静态预览站（深浅切换、组件示例、页面模板）：
 
 ```bash
@@ -140,6 +144,7 @@ node scripts/verify.mjs        # 仓库内；或等价的 npx weui-skill verify
 
 ## 相关文档
 
+- **预览站**：<https://wwwjun.github.io/WeUI-skill/>
 - [`SKILL.md`](SKILL.md) —— Skill 视角的使用说明与任务路由
 - [`AGENTS.md`](AGENTS.md) —— Codex / Cursor / WorkBuddy 等工具的兼容入口
 - [`styles/minimal/style.md`](styles/minimal/style.md) / [`styles/song-aesthetic/style.md`](styles/song-aesthetic/style.md) —— 两套风格的唯一入口
