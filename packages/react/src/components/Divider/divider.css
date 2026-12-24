@@ -1,0 +1,50 @@
+/* Divider · 1px 线；可带 12px 文字；虚线仅用于次要分节；竖直分隔高度随容器、左右 20 */
+.ax-divider {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--divider-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--divider-tracking);
+  white-space: nowrap;
+}
+
+.ax-divider::before,
+.ax-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: var(--border-thin) solid var(--color-border);
+}
+
+.ax-divider--dashed::before,
+.ax-divider--dashed::after {
+  border-top-style: dashed;
+}
+
+/* 带文字：文字是普通文本，两侧各一条线 */
+.ax-divider__text {
+  flex: none;
+}
+
+/* 竖直：在 flex / grid 容器内随容器拉伸；需要固定长度时覆盖 --divider-length */
+.ax-divider--vertical {
+  display: block;
+  align-self: stretch;
+  width: 0;
+  height: var(--divider-length, auto);
+  margin: 0 var(--space-md);
+  border: 0;
+  border-inline-start: var(--border-thin) solid var(--color-border);
+}
+
+.ax-divider--vertical::before,
+.ax-divider--vertical::after {
+  content: none;
+  border: 0;
+}

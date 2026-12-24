@@ -1,0 +1,39 @@
+/* Empty · 居中最大宽 320；图形 48px；标题宋体 18、说明 14 text-muted */
+.ax-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: var(--empty-max);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+.ax-empty__figure {
+  width: var(--empty-icon);
+  height: var(--empty-icon);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.ax-empty__title {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+.ax-empty__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+.ax-empty__action {
+  margin-top: var(--space-2xs);
+}

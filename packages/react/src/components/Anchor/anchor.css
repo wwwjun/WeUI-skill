@@ -1,0 +1,53 @@
+/* Anchor：侧边目录，当前项 action 文字 + 1px 左边线；层级 ≤ 2 */
+
+.ax-anchor__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 每个条目恒占 1px 左边线，选中转 action，避免布局位移 */
+.ax-anchor__link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-sm);
+  border-left: var(--border-thin) solid transparent;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease);
+}
+
+.ax-anchor__link:hover {
+  color: var(--color-text);
+}
+
+.ax-anchor__link:focus-visible {
+  outline: var(--border-medium) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+/* 点击区外扩到 44 */
+.ax-anchor__link.ax-hit-area {
+  --hit-w: var(--size-touch-min);
+  --hit-h: var(--size-touch-min);
+}
+
+/* 二级条目缩进 */
+.ax-anchor__link--l1 {
+  padding: 0 var(--space-sm) 0 var(--space-sm);
+}
+
+.ax-anchor__link--l2 {
+  padding: 0 var(--space-sm) 0 var(--space-md);
+  font-size: var(--text-xs);
+}
+
+/* 当前项：action 文字 + 1px 左边线 */
+.ax-anchor__link--current {
+  color: var(--color-action);
+  border-left-color: var(--color-action);
+}

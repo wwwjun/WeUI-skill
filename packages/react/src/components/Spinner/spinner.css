@@ -1,0 +1,18 @@
+/* Spinner · 1px 线框圆环；按钮内 16px，独立 32px；旋转由主题 --spinner-anim 决定 */
+.ax-spinner {
+  --spinner-size: var(--spinner-size-md);
+
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--border-thin) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: var(--spinner-anim) var(--spinner-duration) linear infinite;
+}
+
+.ax-spinner--sm {
+  --spinner-size: var(--size-icon-sm);
+}

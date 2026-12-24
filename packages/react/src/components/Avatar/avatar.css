@@ -1,0 +1,90 @@
+/* Avatar · 24 / 32 / 40 圆形；无图用姓氏单字；状态圆点 8px + 2px 外圈；组内重叠 8 */
+.ax-avatar {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--avatar-size-md);
+  height: var(--avatar-size-md);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.ax-avatar--sm {
+  width: var(--avatar-size-sm);
+  height: var(--avatar-size-sm);
+  font-size: var(--text-xs);
+}
+
+.ax-avatar--md {
+  font-size: var(--text-sm);
+}
+
+.ax-avatar--lg {
+  width: var(--avatar-size-lg);
+  height: var(--avatar-size-lg);
+  font-size: var(--text-md);
+}
+
+/* 头像图：铺满圆形裁切 */
+.ax-avatar__img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+}
+
+/* 姓氏单字 */
+.ax-avatar__initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 状态圆点：叠右上角，外圈 2px surface 使其不与头像描边粘连 */
+.ax-avatar__dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--avatar-dot);
+  height: var(--avatar-dot);
+  border: var(--avatar-ring) solid var(--color-surface);
+  border-radius: var(--radius-full);
+}
+
+.ax-avatar__dot--success {
+  background: var(--color-success);
+}
+
+.ax-avatar__dot--warning {
+  background: var(--color-warning);
+}
+
+.ax-avatar__dot--danger {
+  background: var(--color-danger);
+}
+
+/* 组：后一个向左重叠 8px，形成层叠 */
+.ax-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ax-avatar-group > .ax-avatar:not(:first-child) {
+  margin-left: calc(-1 * var(--avatar-overlap));
+}
+
+/* 折叠计数 +N：等宽数字 */
+.ax-avatar--more {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

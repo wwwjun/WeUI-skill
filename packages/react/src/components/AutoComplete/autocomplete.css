@@ -1,0 +1,72 @@
+/* AutoComplete：输入建议列表 */
+.ax-autocomplete {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.ax-autocomplete__input {
+  box-sizing: border-box;
+  width: var(--autocomplete-w);
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-sm);
+  background: var(--color-surface);
+  border: 0;
+  border-bottom: var(--border-thin) solid var(--color-border);
+  border-radius: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.ax-autocomplete__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.ax-autocomplete__input:hover {
+  border-bottom-color: var(--color-border-strong);
+}
+
+.ax-autocomplete__input:focus-visible {
+  outline: var(--border-medium) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-autocomplete__input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ax-autocomplete__panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-autocomplete__option {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-md);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ax-autocomplete__option:hover,
+.ax-autocomplete__option--active {
+  background: var(--color-surface-muted);
+}
+
+.ax-autocomplete__option--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ax-autocomplete__match {
+  font-weight: 500;
+}

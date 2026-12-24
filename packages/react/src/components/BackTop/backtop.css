@@ -1,0 +1,48 @@
+/* BackTop：40px 方框按钮 + 上箭头；固定右下 24；透明度进出 */
+
+.ax-backtop {
+  position: fixed;
+  right: var(--backtop-inset);
+  bottom: var(--backtop-inset);
+  z-index: var(--z-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity var(--motion-fast) var(--ease),
+    background var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
+}
+
+.ax-backtop:hover {
+  background: var(--color-surface-muted);
+}
+
+.ax-backtop:active {
+  border-color: var(--color-action);
+}
+
+.ax-backtop:focus-visible {
+  outline: var(--border-medium) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-backtop.ax-hit-area {
+  --hit-w: var(--size-touch-min);
+  --hit-h: var(--size-touch-min);
+}
+
+/* 隐藏：只做透明度，不参与交互与无障碍树 */
+.ax-backtop--hidden {
+  opacity: 0;
+  pointer-events: none;
+}

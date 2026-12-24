@@ -1,0 +1,41 @@
+/* Segmented：2–5 项同宽，1px 边容器，2px 圆角；选中 action 填充 + on-action */
+.ax-segmented {
+  display: inline-flex;
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ax-segmented__item {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-md);
+  min-width: var(--size-control-md);
+  padding: 0 var(--space-md);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ax-segmented__item:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset));
+}
+
+/* 选中：action 填充 + on-action 字 */
+.ax-segmented__item--selected {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.ax-segmented__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

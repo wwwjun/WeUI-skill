@@ -1,0 +1,64 @@
+/* Skeleton · 块高 12 / 16，surface-muted，0 圆角；透明度 0.6→1 循环 1.2s */
+.ax-skeleton {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.ax-skeleton__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ax-skeleton__block {
+  height: var(--skeleton-sm);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-none);
+  animation: ax-skeleton-breath var(--skeleton-cycle) var(--ease) infinite alternate;
+}
+
+.ax-skeleton__block--md {
+  height: var(--skeleton-md);
+}
+
+/* 标题块与末行收窄，暗示层级 */
+.ax-skeleton__block--title,
+.ax-skeleton__block--last {
+  width: 40%;
+}
+
+.ax-skeleton__block--last {
+  width: 60%;
+}
+
+/* 组合骨架：40px 圆头像 + 标题 + 两行 */
+.ax-skeleton__avatar {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--avatar-size-lg);
+  height: var(--avatar-size-lg);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  animation: ax-skeleton-breath var(--skeleton-cycle) var(--ease) infinite alternate;
+}
+
+@keyframes ax-skeleton-breath {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-skeleton__block,
+  .ax-skeleton__avatar {
+    animation: none;
+    opacity: 0.8;
+  }
+}

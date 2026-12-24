@@ -1,0 +1,75 @@
+/* Banner：页面顶部全宽；16px 状态图标 + 文案 + 操作；内边距 12×20；1px 下边线 */
+
+.ax-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+/* 状态色图标（状态另有 role 播报，不只靠颜色） */
+.ax-banner__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.ax-banner--info .ax-banner__icon {
+  color: var(--color-action);
+}
+
+.ax-banner--success .ax-banner__icon {
+  color: var(--color-success);
+}
+
+.ax-banner--warning .ax-banner__icon {
+  color: var(--color-warning);
+}
+
+.ax-banner--danger .ax-banner__icon {
+  color: var(--color-danger);
+}
+
+.ax-banner__content {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.ax-banner__action {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--text-sm);
+}
+
+.ax-banner__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-2xs);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease);
+}
+
+.ax-banner__close:hover {
+  color: var(--color-text);
+}
+
+.ax-banner__close:focus-visible {
+  outline: var(--border-medium) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-banner__close.ax-hit-area {
+  --hit-w: var(--size-touch-min);
+  --hit-h: var(--size-touch-min);
+}

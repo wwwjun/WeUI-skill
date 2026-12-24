@@ -1,0 +1,65 @@
+/* Modal：宽 ≤ 480，内边距 32，2px 圆角，surface，无重投影；遮罩 scrim */
+.ax-modal__scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+  z-index: var(--z-modal);
+}
+
+.ax-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  max-width: var(--modal-max);
+  max-height: calc(100vh - var(--space-lg) * 2);
+  overflow: auto;
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  z-index: var(--z-modal);
+}
+
+.ax-modal__title {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+/* 确认形态：标题前置 24px 圆形「？」（1px warning 边 + warning 字） */
+.ax-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--modal-badge);
+  height: var(--modal-badge);
+  margin-bottom: var(--space-xs);
+  background: none;
+  border: var(--border-thin) solid var(--color-warning);
+  border-radius: var(--radius-full);
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.ax-modal__badge--danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.ax-modal__body {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}
+
+.ax-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}

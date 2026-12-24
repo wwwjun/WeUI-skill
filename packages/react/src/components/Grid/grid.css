@@ -1,0 +1,117 @@
+/* Space · 间距容器：用 gap 表达间距，不用空 div */
+.ax-space {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.ax-space--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* 间距阶梯：取值只来自 space token */
+.ax-space--2xs { gap: var(--space-2xs); }
+.ax-space--xs { gap: var(--space-xs); }
+.ax-space--sm { gap: var(--space-sm); }
+.ax-space--md { gap: var(--space-md); }
+.ax-space--lg { gap: var(--space-lg); }
+.ax-space--xl { gap: var(--space-xl); }
+
+.ax-space--wrap {
+  flex-wrap: wrap;
+}
+
+/* 包装层不产生盒子：item 与 split 成为 ax-space 的直接 flex 项参与 gap */
+.ax-space__item {
+  display: contents;
+}
+
+.ax-space--vertical {
+  flex-direction: column;
+}
+
+/* 分隔线：复用 Divider 的取值 */
+.ax-space__split {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* Grid · 12 列；窄屏堆叠为 1 列 */
+.ax-row {
+  --row-gutter: var(--space-md);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--row-gutter);
+}
+
+.ax-col {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+.ax-col--1 { grid-column: span 1; }
+.ax-col--2 { grid-column: span 2; }
+.ax-col--3 { grid-column: span 3; }
+.ax-col--4 { grid-column: span 4; }
+.ax-col--5 { grid-column: span 5; }
+.ax-col--6 { grid-column: span 6; }
+.ax-col--7 { grid-column: span 7; }
+.ax-col--8 { grid-column: span 8; }
+.ax-col--9 { grid-column: span 9; }
+.ax-col--10 { grid-column: span 10; }
+.ax-col--11 { grid-column: span 11; }
+.ax-col--12 { grid-column: span 12; }
+
+/* 栅格间距阶梯：默认 md，可用修饰类改 */
+.ax-row--gutter-xs { --row-gutter: var(--space-xs); }
+.ax-row--gutter-sm { --row-gutter: var(--space-sm); }
+.ax-row--gutter-lg { --row-gutter: var(--space-lg); }
+.ax-row--gutter-xl { --row-gutter: var(--space-xl); }
+
+/* Layout · Header / Sider / Content / Footer 骨架 */
+.ax-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ax-layout--has-sider {
+  flex-direction: row;
+}
+
+.ax-layout__sider,
+.ax-layout__content,
+.ax-layout__header,
+.ax-layout__footer {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ax-layout__content,
+.ax-layout__footer {
+  flex: 1 1 auto;
+}
+
+.ax-layout__sider {
+  flex: 0 0 auto;
+  border-right: var(--border-thin) solid var(--color-border);
+}
+
+/* 窄屏：栅格堆叠为 1 列；侧栏回到内容上方（窄屏断点与表单两列一致，768） */
+@media (max-width: 767px) {
+  .ax-col[class*="ax-col--"] {
+    grid-column: span 12;
+  }
+
+  .ax-layout--has-sider {
+    flex-direction: column;
+  }
+
+  .ax-layout__sider {
+    border-right: 0;
+    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+}

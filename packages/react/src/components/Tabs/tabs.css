@@ -1,0 +1,69 @@
+/* Tabs · 文字页签 + 1px action 底线；未选 text-muted；间距 32；切换只做底线位移 220ms */
+.ax-tabs__list {
+  display: flex;
+  gap: var(--tabs-gap);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+.ax-tabs__tab {
+  position: relative;
+  appearance: none;
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease);
+}
+
+.ax-tabs__tab:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+/* 底线：1px action，仅做位移（scaleX）220ms */
+.ax-tabs__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--border-thin));
+  height: var(--border-thin);
+  background: var(--color-action);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-fast) var(--ease);
+}
+
+.ax-tabs__tab.is-active {
+  color: var(--color-text);
+}
+
+.ax-tabs__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.ax-tabs__tab:disabled {
+  opacity: 0.5;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.ax-tabs__tab:disabled::after {
+  display: none;
+}
+
+.ax-tabs__tab:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.ax-tabs__panel {
+  padding-top: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}

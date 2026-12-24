@@ -1,0 +1,54 @@
+/* Breadcrumb · 12px；分隔符对辅助技术隐藏；当前页 aria-current 不可点 */
+.ax-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ax-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ax-breadcrumb__item + .ax-breadcrumb__item::before {
+  content: "/";
+  padding: 0 var(--space-2xs);
+  color: var(--color-text-muted);
+}
+
+.ax-breadcrumb__link {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease);
+}
+
+.ax-breadcrumb__link:hover {
+  color: var(--color-action);
+  text-decoration: underline;
+}
+
+.ax-breadcrumb__link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-breadcrumb__current {
+  color: var(--color-text);
+}
+
+/* 折叠展开按钮：不随悬停加下划线，保持与文字页签一致 */
+.ax-breadcrumb__expand {
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,126 @@
+/* Checkbox / Radio · 16px 控件 + 8px 间距 + 可点整行；原生 input 即可见控件；五态 + checked + indeterminate */
+.ax-check-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--check-group-gap);
+}
+
+.ax-check-group--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* 整行可点，点击区高度 ≥ size.touch-min */
+.ax-check {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch-min);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.ax-check__input {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin: 0;
+  border: var(--border-thin) solid var(--check-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
+}
+
+.ax-check--radio .ax-check__input {
+  border-radius: var(--radio-radius);
+}
+
+/* 对勾与实心点都画在 ::after 上，未选中时透明 */
+.ax-check__input::after {
+  content: "";
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease);
+}
+
+.ax-check--checkbox .ax-check__input::after {
+  width: var(--check-mark-width);
+  height: var(--check-mark-height);
+  border-right: var(--border-thin) solid var(--color-on-action);
+  border-bottom: var(--border-thin) solid var(--color-on-action);
+  transform: rotate(45deg) translate(var(--check-mark-shift), var(--check-mark-shift));
+}
+
+.ax-check--radio .ax-check__input::after {
+  width: var(--check-dot);
+  height: var(--check-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-on-action);
+}
+
+/* 选中 = action 填充；图形以 on-action 色显现 */
+.ax-check__input:checked {
+  background: var(--color-action);
+  border-color: var(--color-action);
+}
+
+.ax-check__input:checked::after {
+  opacity: 1;
+}
+
+/* 半选 = action 填充 + 横线 */
+.ax-check__input:indeterminate {
+  background: var(--color-action);
+  border-color: var(--color-action);
+}
+
+.ax-check__input:indeterminate::after {
+  width: var(--check-line-width);
+  height: 0;
+  border: 0;
+  border-top: var(--border-thin) solid var(--color-on-action);
+  transform: none;
+  opacity: 1;
+}
+
+.ax-check:hover .ax-check__input:not(:disabled):not(:checked):not(:indeterminate) {
+  border-color: var(--color-action);
+}
+
+.ax-check__input:active:not(:disabled):not(:checked):not(:indeterminate) {
+  background: var(--color-surface-muted);
+}
+
+.ax-check__input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-check__input:disabled {
+  border-color: var(--color-border);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ax-check__input:disabled:checked,
+.ax-check__input:disabled:indeterminate {
+  background: var(--color-text-muted);
+  border-color: var(--color-text-muted);
+}
+
+/* 禁用不只置灰控件：整行文字转 text-muted 并不响应点击 */
+.ax-check:has(.ax-check__input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

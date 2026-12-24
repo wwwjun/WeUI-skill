@@ -1,0 +1,85 @@
+/* Notification：右上堆叠，宽 ≤ 360，surface + 1px 边 + 2px 圆角 + elevation-lg，内边距 20 */
+
+.ax-notification-stack {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  z-index: var(--z-toast);
+}
+
+.ax-notification {
+  box-sizing: border-box;
+  width: var(--notification-width);
+  max-width: calc(100vw - var(--space-lg) * 2);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-lg);
+  animation: ax-notification-in var(--motion-fast) var(--ease);
+}
+
+@keyframes ax-notification-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 状态圆点并入标题行：弹性居中，偏差 ≤1px */
+.ax-notification__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.ax-notification__dot {
+  flex: none;
+  width: var(--notification-dot);
+  height: var(--notification-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+}
+
+.ax-notification--danger .ax-notification__dot {
+  background: var(--color-danger);
+}
+
+.ax-notification__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.ax-notification__close {
+  flex: none;
+  width: var(--size-touch-min);
+  height: var(--size-touch-min);
+  margin: calc(-1 * var(--space-xs));
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ax-notification__close:focus-visible {
+  outline: var(--border-medium) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-notification__content {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}

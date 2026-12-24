@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # 开发组件库需要 Node ^22.22.2 || ^24.15.0 || >=26（由测试依赖 jsdom 决定）；规范校验本身只需 Node ≥ 18
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 生成主题文件（已 gitignore，须先于校验生成）
+        run: npm run react:themes
+      - name: 规范与组件样式校验
+        run: node scripts/verify.mjs
+      - name: 类型检查
+        run: npm run react:typecheck
+      - name: 单元测试
+        run: npm run react:test
+      - name: 构建与入口自检
+        run: npm run react:build

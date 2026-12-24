@@ -1,0 +1,53 @@
+/* Textarea · 最小 3 行，仅纵向拉伸，内边距 12；1px 边方框；带计数，超限转错 */
+.ax-textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-sm);
+  border: var(--border-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--control-font-md);
+  line-height: var(--leading-normal);
+  resize: vertical;
+  /* 不小于 3 行：行高 × 3 + 上下内边距 + 上下边框 */
+  min-height: calc(
+    3 * var(--control-font-md) * var(--leading-normal) + 2 * var(--space-sm) + 2 * var(--border-thin)
+  );
+  transition:
+    border-color var(--motion-fast) var(--ease),
+    background var(--motion-fast) var(--ease);
+}
+
+.ax-textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.ax-textarea:hover:not(:disabled):not([aria-invalid="true"]) {
+  background: var(--input-hover-bg);
+}
+
+.ax-textarea:focus {
+  border-color: var(--input-focus-border);
+}
+
+.ax-textarea:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.ax-textarea:disabled {
+  border-color: var(--input-disabled-border);
+  background: var(--input-disabled-bg);
+  color: var(--input-disabled-color);
+  opacity: 0.6;
+  cursor: not-allowed;
+}

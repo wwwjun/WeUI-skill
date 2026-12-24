@@ -1,0 +1,87 @@
+/* List · 行内边距 20 + 1px 分隔；主信息超长省略；行内操作 12px 下划线按钮 ≤2 */
+.ax-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.ax-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+.ax-list__item:last-child {
+  border-bottom: 0;
+}
+
+.ax-list__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 主信息：单行超长省略 */
+.ax-list__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: var(--leading-tight);
+}
+
+.ax-list__desc {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+.ax-list__extra {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* 行内操作：12px 下划线文字按钮，间距 12，最多 2 个 */
+.ax-list__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.ax-list__action {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-thin);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease);
+}
+
+.ax-list__action:hover {
+  color: var(--color-action);
+}
+
+.ax-list__action:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ax-list__action--danger {
+  color: var(--color-danger);
+}
+
+.ax-list__action--danger:hover {
+  color: var(--color-danger-hover);
+}

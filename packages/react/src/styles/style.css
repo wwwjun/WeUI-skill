@@ -1,0 +1,72 @@
+/*
+ * @weui-skill/react 样式入口。
+ * 使用方：import "@weui-skill/react/style.css" + import "@weui-skill/react/themes/song-aesthetic.css"。
+ * 组件 CSS 不写具体取值，只引用语义 token 与主题里的组件变量；视觉取值集中在主题文件。
+ * 新增组件时在此登记一行；scripts/verify.mjs 会检查 components/ 下每个 CSS 都被引入。
+ */
+@import "./base.css";
+/* 共享：浮层容器样式（Tooltip / Popover / Dropdown / Select 等共用） */
+@import "../components/_floating.css";
+@import "../components/Icon/icon.css";
+@import "../components/Typography/typography.css";
+@import "../components/Grid/grid.css";
+@import "../components/Button/button.css";
+@import "../components/Spinner/spinner.css";
+@import "../components/Link/link.css";
+@import "../components/Field/field.css";
+@import "../components/Input/input.css";
+@import "../components/Textarea/textarea.css";
+@import "../components/Check/check.css";
+@import "../components/Switch/switch.css";
+@import "../components/Tag/tag.css";
+@import "../components/Divider/divider.css";
+@import "../components/Avatar/avatar.css";
+@import "../components/Badge/badge.css";
+@import "../components/Card/card.css";
+@import "../components/Alert/alert.css";
+@import "../components/Empty/empty.css";
+@import "../components/Kbd/kbd.css";
+@import "../components/Tabs/tabs.css";
+@import "../components/Breadcrumb/breadcrumb.css";
+@import "../components/Pagination/pagination.css";
+@import "../components/List/list.css";
+@import "../components/Accordion/accordion.css";
+@import "../components/Steps/steps.css";
+@import "../components/Progress/progress.css";
+@import "../components/Skeleton/skeleton.css";
+@import "../components/Statistic/statistic.css";
+@import "../components/Timeline/timeline.css";
+@import "../components/Descriptions/descriptions.css";
+@import "../components/Result/result.css";
+@import "../components/Dropdown/dropdown.css";
+@import "../components/Tooltip/tooltip.css";
+@import "../components/Popover/popover.css";
+@import "../components/Popconfirm/popconfirm.css";
+@import "../components/Select/select.css";
+@import "../components/Menu/menu.css";
+@import "../components/Modal/modal.css";
+@import "../components/Drawer/drawer.css";
+@import "../components/Toast/toast.css";
+@import "../components/Notification/notification.css";
+@import "../components/Search/search.css";
+@import "../components/AutoComplete/autocomplete.css";
+@import "../components/InputNumber/input-number.css";
+@import "../components/Upload/upload.css";
+@import "../components/Form/form.css";
+@import "../components/Segmented/segmented.css";
+@import "../components/Rate/rate.css";
+@import "../components/Slider/slider.css";
+@import "../components/Calendar/calendar.css";
+@import "../components/DatePicker/datepicker.css";
+@import "../components/Tree/tree.css";
+@import "../components/TreeSelect/treeselect.css";
+@import "../components/Cascader/cascader.css";
+@import "../components/Transfer/transfer.css";
+@import "../components/Table/table.css";
+@import "../components/Anchor/anchor.css";
+@import "../components/Carousel/carousel.css";
+@import "../components/Image/image.css";
+@import "../components/TimePicker/timepicker.css";
+@import "../components/BackTop/backtop.css";
+@import "../components/FloatButton/floatbutton.css";
+@import "../components/Banner/banner.css";

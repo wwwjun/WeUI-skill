@@ -1,0 +1,52 @@
+/* Form：单列优先；字段间距 20、分组 32；≥768 可两列 */
+.ax-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-form__legend {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ax-form__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.ax-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 分组之间用更大的间距（32） */
+.ax-form__body > .ax-form__group + .ax-form__group {
+  margin-top: var(--space-lg);
+}
+
+.ax-form__group-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.ax-form--two-columns .ax-form__body {
+  /* ≥768 两列；窄屏回退单列（布局不变、只换排布） */
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .ax-form--two-columns .ax-form__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 分组占满整行 */
+  .ax-form--two-columns .ax-form__group {
+    grid-column: 1 / -1;
+  }
+}

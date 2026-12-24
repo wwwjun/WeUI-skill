@@ -1,0 +1,65 @@
+/* Descriptions · 两列键值；标签 12px text-muted、值 14；带边框变体键列宽 72 */
+.ax-descriptions__title {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-md);
+  color: var(--color-text);
+}
+
+.ax-descriptions__list {
+  margin: 0;
+}
+
+.ax-descriptions__pair {
+  display: grid;
+  grid-template-columns: var(--desc-label-w) minmax(0, 1fr);
+  gap: 0 var(--space-sm);
+}
+
+.ax-descriptions__label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  overflow-wrap: break-word;
+}
+
+.ax-descriptions__value {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+/* 带边框变体：1px 外框 + 单元格 8×20 + 行间 1px 线 + 奇数列（键列）右线 */
+.ax-descriptions--bordered {
+  border: var(--border-thin) solid var(--color-border);
+}
+
+.ax-descriptions--bordered .ax-descriptions__label,
+.ax-descriptions--bordered .ax-descriptions__value {
+  padding: var(--desc-cell-y) var(--desc-cell-x);
+}
+
+.ax-descriptions--bordered .ax-descriptions__pair + .ax-descriptions__pair .ax-descriptions__label,
+.ax-descriptions--bordered .ax-descriptions__pair + .ax-descriptions__pair .ax-descriptions__value {
+  border-top: var(--border-thin) solid var(--color-border);
+}
+
+.ax-descriptions--bordered .ax-descriptions__label {
+  border-right: var(--border-thin) solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+/* 窄屏一列：键值上下排 */
+@media (max-width: 767px) {
+  .ax-descriptions__pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xs);
+  }
+
+  .ax-descriptions--bordered .ax-descriptions__label {
+    border-right: 0;
+    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+}
