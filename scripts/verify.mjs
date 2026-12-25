@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 规范包一致性校验：token 表 ↔ 预览 CSS、组件页锚点、WCAG 对比度、违禁样式、JSON 有效、引用完整；
- * 以及 packages/react 组件样式检查：只用语义 token、不出现字面色值与阴影、所有 var(--x) 在主题里都有定义。
+ * 组件样式检查（第 7 项）已随组件库迁至独立仓库 WeUI-react（scripts/verify-css.mjs）；本脚本保留该检查逻辑，仅当目录存在时生效。
  * 用法：node scripts/verify.mjs [项目根目录]（缺省为仓库根）
  * 也可作为模块：import { runVerify } from "./scripts/verify.mjs"
  */
@@ -25,7 +25,7 @@ export const COMPONENT_NAMES = ["Button", "Link", "Input", "Textarea", "Select",
   "Calendar", "Timeline", "Statistic", "Carousel", "Image", "Form",
   "Layout / Grid / Space", "BackTop", "FloatButton / FAB", "Banner"];
 
-// packages/react 存在时复用它的主题生成逻辑（不复制任何数值）；已安装的规范包里没有该目录，自动跳过第 7 项
+// 组件库已迁至独立仓库 WeUI-react；目录不存在（npm 安装的规范包即如此）时自动跳过第 7 项
 const themeSource = existsSync(join(here, "..", "packages", "react", "scripts", "build-themes.mjs"))
   ? await import("../packages/react/scripts/build-themes.mjs")
   : null;

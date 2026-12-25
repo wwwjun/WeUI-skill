@@ -17,16 +17,8 @@
     "README.md"
   ],
   "scripts": {
-    "verify": "node scripts/verify.mjs",
-    "react:themes": "npm run themes --workspace packages/react",
-    "react:dev": "npm run dev --workspace packages/react",
-    "react:build": "npm run build --workspace packages/react",
-    "react:typecheck": "npm run typecheck --workspace packages/react",
-    "react:test": "npm run test --workspace packages/react"
+    "verify": "node scripts/verify.mjs"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "engines": {
     "node": ">=18"
   },

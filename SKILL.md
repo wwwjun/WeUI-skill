@@ -19,7 +19,7 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 | `references/implementation.md` | 可选：命名约定、文件组织、参考实现范式（AI 生成组件库时读） |
 | `references/platform-mapping.md` | 可选：token 到 Web / iOS / Android / Tailwind 的映射规则 |
 | `tokens/design-tokens.json` | 可选：中性基准值（W3C 格式，light/dark），仅供构建导出，生成页面时不必读 |
-| `packages/react/` | 可选，仅仓库内（npm 安装的规范包不含此目录）：按规范落地的 React 组件库 `@weui-skill/react`，目前只有宋代美学风格与首批基础组件，尚未发布到 npm。用法与约定见根目录 `README.md` 的「React 组件库」一节 |
+| 参考实现 | 独立仓库 [WeUI-react](https://github.com/wwwjun/WeUI-react)（不在本仓库内）：按本规范落地的 React 组件库 `@weui-skill/react`，宋代美学风格 68 个导出组件覆盖全部 58 类契约，尚未发布到 npm |
 
 现有风格：`minimal`（极简主义）、`song-aesthetic`（宋代美学）。
 
@@ -35,12 +35,12 @@ description: 平台中立的 UI 规范与多风格主题包。每个风格一个
 | 任务 | 必读 | 按需 |
 |---|---|---|
 | 生成一个页面 / 落地页 | 该风格 `style.md` | foundations 响应式小节 |
-| 实现某个组件（目标框架） | `style.md` 对应行 + `components.md` 对应行 | `implementation.md` 范式、`platform-mapping.md`；目标框架是 React 且风格为宋代美学时，先看 `packages/react` 里有没有现成组件 |
+| 实现某个组件（目标框架） | `style.md` 对应行 + `components.md` 对应行 | `implementation.md` 范式、`platform-mapping.md`；目标框架是 React 且风格为宋代美学时，先看 独立仓库 [WeUI-react](https://github.com/wwwjun/WeUI-react) 里有没有现成组件 |
 | 在 React 项目里使用现成组件（宋代美学） | 根目录 `README.md`「React 组件库」一节 | 需要新增组件时：`style.md` 对应行 + `implementation.md` |
 | 从零搭组件库 | `style.md` + `components.md` 全文 + `implementation.md` | `a11y-checklist.json` 验收 |
 | 跨端（iOS/Android）实现 | `style.md` + `platform-mapping.md` | `components.md` 平台差异备忘 |
 | 深色模式接入 | `style.md` Token 表 | foundations 深色模式 |
-| 校验产出 | `scripts/verify.mjs`（`node scripts/verify.mjs`，零依赖 Node ≥ 18；仓库内含 `packages/react` 时一并检查组件样式） | `a11y-checklist.json` |
+| 校验产出 | `scripts/verify.mjs`（`node scripts/verify.mjs`，零依赖 Node ≥ 18；组件样式校验已迁至 WeUI-react 仓库（scripts/verify-css.mjs）） | `a11y-checklist.json` |
 
 ## 不可让位的底线
 

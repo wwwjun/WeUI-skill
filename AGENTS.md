@@ -9,7 +9,7 @@
 | 任务 | 必读 | 按需 |
 |---|---|---|
 | 生成一个页面 / 落地页 | `styles/<风格>/style.md` | `references/foundations.md` 响应式小节、`references/patterns.md` |
-| 实现某个组件 | `style.md` 对应行 + `references/components.md` 对应行 | `references/implementation.md`、`references/platform-mapping.md`；目标框架是 React 且风格为宋代美学时，先看 `packages/react` 里有没有现成组件 |
+| 实现某个组件 | `style.md` 对应行 + `references/components.md` 对应行 | `references/implementation.md`、`references/platform-mapping.md`；目标框架是 React 且风格为宋代美学时，先看 独立仓库 WeUI-react 里有没有现成组件 |
 | 在 React 项目里使用现成组件（宋代美学） | 根目录 `README.md`「React 组件库」一节 | 需要新增组件时：`style.md` 对应行 + `references/implementation.md` |
 | 从零搭组件库 | `style.md` + `components.md` 全文 + `implementation.md` | `references/a11y-checklist.json` 验收 |
 | 跨端（iOS/Android） | `style.md` + `platform-mapping.md` | `components.md` 平台差异备忘 |
@@ -25,7 +25,7 @@
 
 ## 校验
 
-改动规范文件或产出组件库后运行（Node ≥ 18，零依赖；仓库内含 `packages/react` 时会一并检查组件样式）：
+改动规范文件或产出组件库后运行（Node ≥ 18，零依赖；组件样式校验在独立仓库 WeUI-react（scripts/verify-css.mjs））：
 
 ```bash
 node scripts/verify.mjs        # 或 npx weui-skill verify
@@ -33,4 +33,4 @@ node scripts/verify.mjs        # 或 npx weui-skill verify
 
 必须 0 errors 才算通过。扩展方式（新增风格 / 组件增废）见 `SKILL.md`。
 
-仓库内的 React 组件库位于 `packages/react`（仅宋代美学风格，尚未发布到 npm），开发命令为 `npm run react:dev` / `react:typecheck` / `react:test` / `react:build`，约定见 `README.md`。
+React 组件库已迁至独立仓库 WeUI-react（仅宋代美学风格，尚未发布到 npm），开发命令为 themes / verify / typecheck / test / build，约定见该仓库 README.md。

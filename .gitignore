@@ -3,9 +3,5 @@
 .trae-html-share-packages/
 __pycache__/
 *.pyc
-
-# packages/react
 node_modules/
 dist/
-# 由 scripts/build-themes.mjs 从 styles/*/preview/theme.css 生成，不手改
-packages/react/src/styles/themes/*.css

@@ -1,11 +1,15 @@
 # 工作进度交接文档
 
+> **迁出说明（2026-12-25）**：React 组件库已迁至独立仓库 `WeUI-react`（`~/learning/dev/skill/WeUI-react`，GitHub: wwwjun/WeUI-react）。
+> 以下为迁出前在本仓库（monorepo，`packages/react` 视角）开发的历史记录；新仓库结构与差异见其自身 PROGRESS.md。
+
+
 > 更新时间：2026-12-24（第三批） · 适用对象：切换账号后继续本仓库开发的 Agent / 维护者
 > 当前状态：**交接基线全绿**（校验 0 errors / 0 warnings、类型检查通过、331 个测试通过、构建与入口自检通过）。所有改动**尚未提交 git**。
 
 ## 1. 用户在本次开发中的明确决策
 
-1. 组件库与规范**同仓**（monorepo，`packages/react`），不另起仓库。
+1. 组件库与规范**同仓**（monorepo，`packages/react`），不另起仓库。（2026-12-25 变更：迁至独立仓库 WeUI-react）
 2. **只实现宋代美学（`song-aesthetic`）**，极简风格（`minimal`）暂不实现。
 3. 按 **Ant Design 的组件清单逐个自动实现**，不再逐个确认；取值以本仓库规范为准，规范里没有登记的组件不凭空发明。
 
@@ -80,9 +84,7 @@
 
 **规范 58 类契约已全部实现**（BackTop / FloatButton / Banner 见阶段 J）。
 
-**剩余待办（无任务编号，按需开工）**：
-- 极简风格主题；npm 发布。
-- 有浏览器环境时：`npm run react:dev` 对 playground 做深浅两套人工视觉抽测（本次无头 Chrome 在沙箱内崩溃，未做成）。
+**剩余待办（无任务编号，按需开工）**：已全部随组件库迁至独立仓库 WeUI-react，在本仓库侧无待办。
 
 **规范未登记、本轮不做的 antd 组件**：ColorPicker、Mentions、QRCode、Splitter、Watermark、Tour、Masonry、Listy 等——按项目「组件增废流程」不能凭空发明取值，如要新增须先在 `references/components.md` 与 `styles/song-aesthetic/style.md` 登记。
 
